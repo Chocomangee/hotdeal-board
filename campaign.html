@@ -968,7 +968,7 @@
         </div>
       </div>
     </div>
-    <div class="card" id="card-rn_1579730" data-id="rn_1579730" data-cat="delivery" data-search="[엄마회사] 프리미엄 수제 돈까스소스 대용량 과일과 채소로 맛을 낸 감칠맛 가득 수제 돈가스 소스. 리뷰노트 블로그 ">
+    <div class="card" id="card-rn_1579730" data-id="rn_1579730" data-cat="delivery" data-default-done="true" data-search="[엄마회사] 프리미엄 수제 돈까스소스 대용량 과일과 채소로 맛을 낸 감칠맛 가득 수제 돈가스 소스. 리뷰노트 블로그 ">
       <div>
         <div class="card-header">
           <div class="tags">
@@ -1201,7 +1201,7 @@
         </div>
       </div>
     </div>
-    <div class="card" id="card-book_yeoyoo" data-id="book_yeoyoo" data-cat="book" data-search="[여유당] 『기울어졌어』 서평단 그림책 종이굿즈 신청완료 인스타그램 피드">
+    <div class="card" id="card-book_yeoyoo" data-id="book_yeoyoo" data-cat="book" data-default-done="true" data-search="[여유당] 『기울어졌어』 서평단 그림책 종이굿즈 신청완료 인스타그램 피드">
       <div>
         <div class="card-header">
           <div class="tags">
@@ -1229,7 +1229,7 @@
         </div>
       </div>
     </div>
-    <div class="card" id="card-book_miseki" data-id="book_miseki" data-cat="book" data-search="[미세기] 『콘브레드와 포피 찍자왕전에 가다』 서평단 그림책 신청완료 인스타그램 피드">
+    <div class="card" id="card-book_miseki" data-id="book_miseki" data-cat="book" data-default-done="true" data-search="[미세기] 『콘브레드와 포피 찍자왕전에 가다』 서평단 그림책 신청완료 인스타그램 피드">
       <div>
         <div class="card-header">
           <div class="tags">
@@ -1257,7 +1257,7 @@
         </div>
       </div>
     </div>
-    <div class="card" id="card-book_yellowpig" data-id="book_yellowpig" data-cat="book" data-search="[노란돼지] 〈꿀단지〉 서포터즈 1기 신청완료 인스타그램">
+    <div class="card" id="card-book_yellowpig" data-id="book_yellowpig" data-cat="book" data-default-done="true" data-search="[노란돼지] 〈꿀단지〉 서포터즈 1기 신청완료 인스타그램">
       <div>
         <div class="card-header">
           <div class="tags">
@@ -1350,7 +1350,7 @@
         </div>
       </div>
     </div>
-    <div class="card" id="card-book_acorn" data-id="book_acorn" data-cat="book" data-search="[키큰도토리] 『친구가 맞을까?』 서평단 신청완료 인스타그램">
+    <div class="card" id="card-book_acorn" data-id="book_acorn" data-cat="book" data-default-done="true" data-search="[키큰도토리] 『친구가 맞을까?』 서평단 신청완료 인스타그램">
       <div>
         <div class="card-header">
           <div class="tags">
@@ -1402,7 +1402,7 @@ function syncStates() {
     const search = card.dataset.search || "";
 
     const isPicked = localStorage.getItem("campaign_pick_" + id) === "true";
-    const isDone = localStorage.getItem("campaign_done_" + id) === "true";
+    const isDone = localStorage.getItem("campaign_done_" + id) === "true" || (localStorage.getItem("campaign_done_" + id) === null && card.dataset.defaultDone === "true");
     const selectedOpt = localStorage.getItem("campaign_opt_" + id);
 
     if (isPicked) pickedCount++;
