@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>오늘의 핫딜 보드</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-2: #F2ECE3;
+    --ink: #1F1B16;
+    --ink-muted: #6E655B;
+    --line: #E6DDD0;
+    --accent: #E54826;
+    --accent-soft: #FFF0EC;
+    --pin: #D98A00;
+    --pin-soft: #FFF7E0;
+    --done: #2B7A4B;
+    --done-soft: #E9F6EE;
+    --shadow: 0 2px 10px rgba(31, 27, 22, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151412;
+      --surface: #1F1D1A;
+      --surface-2: #2A2722;
+      --ink: #F5F1EA;
+      --ink-muted: #A69D91;
+      --line: #34302A;
+      --accent: #FF6B4A;
+      --accent-soft: #3B1F18;
+      --pin: #F4B43A;
+      --pin-soft: #362B14;
+      --done: #52B77A;
+      --done-soft: #183223;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 18px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .stat {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 17px;
+    font-weight: 700;
+    display: block;
+  }
+  .stat-label {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+  .stat.is-pin .stat-num { color: var(--pin); }
+  .stat.is-done .stat-num { color: var(--done); }
+
+  /* Controls */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    padding: 6px 0 10px;
+  }
+  .search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0 12px;
+    height: 42px;
+  }
+  .search-box input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 14px;
+    font-family: inherit;
+  }
+  .search-box input::placeholder { color: var(--ink-muted); }
+  .clear-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    display: none;
+  }
+  .clear-btn.show { display: block; }
+
+  .toggle-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 0 12px;
+    height: 42px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .toggle-btn.active {
+    background: var(--pin-soft);
+    border-color: var(--pin);
+    color: var(--pin);
+  }
+
+  .chips {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-muted);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .chip.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .sub-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .hide-done-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .hide-done-label input { accent-color: var(--done); width: 15px; height: 15px; }
+
+  /* Sections */
+  .slot-group {
+    margin-top: 16px;
+  }
+  .slot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 2px 10px;
+  }
+  .slot-title {
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .slot-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .slot-count {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  /* Deal Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+  }
+  .card.is-pinned {
+    border-color: var(--pin);
+  }
+  .card.is-done {
+    opacity: 0.56;
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mall-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .cat-tag {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+  .deal-title {
+    margin: 4px 0 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .card.is-done .deal-title {
+    text-decoration: line-through;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-top: 6px;
+  }
+  .price {
+    font-family: "JetBrains Mono", "Pretendard", sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .ship {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--done);
+    background: var(--done-soft);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .deal-note {
+    margin: 6px 0 0;
+    font-size: 12.8px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+  }
+  .icon-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-muted);
+    border-radius: 10px;
+    height: 36px;
+    padding: 0 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .icon-btn.pinned {
+    background: var(--pin-soft);
+    border-color: var(--pin);
+    color: var(--pin);
+  }
+  .icon-btn.done {
+    background: var(--done-soft);
+    border-color: var(--done);
+    color: var(--done);
+  }
+  .go-btn {
+    margin-left: auto;
+    text-decoration: none;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 10px;
+    height: 36px;
+    padding: 0 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 48px 16px;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 16px;
+    margin-top: 14px;
+  }
+  .empty-icon { font-size: 30px; margin-bottom: 8px; }
+  .footer-tip {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .footer-tip a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="brand-badge">🛒</div>
+        <div>
+          <h1>오늘의 핫딜 보드</h1>
+          <p class="hero-sub">최근 업데이트: 2026-12-14 19:00 · 뽐뿌·펨코 선별</p>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-label">모아둔 딜</span>
+      </div>
+      <div class="stat is-pin">
+        <span class="stat-num" id="statPin">0</span>
+        <span class="stat-label">⭐ 찜한 딜</span>
+      </div>
+      <div class="stat is-done">
+        <span class="stat-num" id="statDone">0</span>
+        <span class="stat-label">✓ 구매완료</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="search-row">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="품목, 쇼핑몰 검색 (예: 귤, 장어, 지마켓)">
+        <button id="clearSearch" class="clear-btn" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+      <button id="pinOnlyBtn" class="toggle-btn" type="button">⭐ 찜만</button>
+    </div>
+
+    <div class="chips" id="catChips">
+      <button class="chip active" data-cat="all">전체</button>
+      <button class="chip" data-cat="meat">🥩 고기·수산</button>
+      <button class="chip" data-cat="fruit">🍎 과일·간식</button>
+      <button class="chip" data-cat="meal">🍲 간편식·반찬</button>
+      <button class="chip" data-cat="living">🧻 생필품·수건</button>
+    </div>
+
+    <div class="sub-filter">
+      <span id="visibleCount">0건 표시 중</span>
+      <label class="hide-done-label">
+        <input type="checkbox" id="hideDoneCheck">
+        구매완료 숨기기
+      </label>
+    </div>
+  </section>
+
+  <main id="board"></main>
+
+  <p class="footer-tip">
+    찜해 둔 딜을 바로 확인하거나 조건을 바꾸고 싶다면
+    <a href="prompt:오늘의 핫딜 보드에서 찜한 상품 확인해 줘">아야에게 말 걸기 →</a>
+  </p>
+</div>
+
+<script>
+const DEALS = [
+  // 2026-12-14 19:00
+  {
+    id: "2026121419-tomato",
+    slot: "12월 14일 (월) 저녁 7시",
+    mall: "네이버",
+    cat: "fruit",
+    title: "국내산 완숙토마토 5kg",
+    price: "11,400원",
+    ship: "무료배송",
+    note: "알림받기 500원 쿠폰 적용 · 1kg당 2,200원대 · 포인트 1,000원대 적립",
+    url: "https://smartstore.naver.com/koreafarmers/products/13457779848"
+  },
+  {
+    id: "2026121419-mandarin",
+    slot: "12월 14일 (월) 저녁 7시",
+    mall: "롯데온",
+    cat: "fruit",
+    title: "조생귤 10kg 중대과(M-L)",
+    price: "9,040원",
+    ship: "무료배송",
+    note: "쿠폰 적용 시 kg당 904원 · 까먹기 좋은 중대과 크기",
+    url: "https://www.lotteon.com/p/product/LO2823929825?entryPoint=bo"
+  },
+  {
+    id: "2026121419-strawberry",
+    slot: "12월 14일 (월) 저녁 7시",
+    mall: "토스",
+    cat: "fruit",
+    title: "설향 딸기 중소과 350g",
+    price: "7,900원",
+    ship: "무료배송",
+    note: "깜짝쿠폰 대상 시 3,950원 · 지난주 구매자 '달다' 호평",
+    url: "https://toss.shopping/t/2744166811"
+  },
+  {
+    id: "2026121419-eel",
+    slot: "12월 14일 (월) 저녁 7시",
+    mall: "G마켓",
+    cat: "meat",
+    title: "심명진 국산 민물장어 자포니카 손질 초벌 순살",
+    price: "17,720원",
+    ship: "무료배송",
+    note: "손질·초벌 완료라 집에서 굽기만 하면 되는 국산 순살",
+    url: "https://item.gmarket.co.kr/Item?goodscode=3954565886"
+  },
+  {
+    id: "2026121419-laver",
+    slot: "12월 14일 (월) 저녁 7시",
+    mall: "G마켓",
+    cat: "meal",
+    title: "26년 수확 국내산 햇 곱창김 100장 (400g 내외)",
+    price: "18,310원",
+    ship: "무료배송",
+    note: "무염산 지주식 햇 곱창김 · 쿠폰 적용 시 10장당 1,831원",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4566339757"
+  },
+  {
+    id: "2026121419-budae",
+    slot: "12월 14일 (월) 저녁 7시",
+    mall: "네이버",
+    cat: "meal",
+    title: "의정부식 1960 부대찌개 700g × 3팩",
+    price: "15,900원",
+    ship: "무료배송",
+    note: "햄 4종·소시지·베이컨·당면·떡 포함 (4팩 옵션 선택 가능)",
+    url: "https://m.brand.naver.com/lohasmart/products/13806670897"
+  },
+
+  // 2026-12-14 16:00
+  {
+    id: "2026121416-pork",
+    slot: "12월 14일 (월) 오후 4시",
+    mall: "티딜",
+    cat: "meat",
+    title: "한돈 1등급 꼬들살 800g (400g+400g)",
+    price: "11,880원",
+    ship: "무료배송",
+    note: "400g 6,560원 · 2개 이상 주문 시 냉면육수 증정",
+    url: "https://pc.tdeal.kr/product/138627729"
+  },
+  {
+    id: "2026121416-chickenleg",
+    slot: "12월 14일 (월) 오후 4시",
+    mall: "네이버",
+    cat: "meat",
+    title: "국내산 냉장 통닭다리 장각 2kg (1kg+1kg)",
+    price: "14,800원",
+    ship: "무료배송",
+    note: "이북식 찜닭용 · 펨코에서 닭 상태와 가격 호평",
+    url: "https://smartstore.naver.com/kumbofood/products/13844949469"
+  },
+  {
+    id: "2026121416-oyster",
+    slot: "12월 14일 (월) 오후 4시",
+    mall: "G마켓",
+    cat: "meat",
+    title: "산지직송 통영 생굴 2kg",
+    price: "18,920원",
+    ship: "무료배송",
+    note: "화/수 발송일 선택 가능",
+    url: "https://item.gmarket.co.kr/Item?goodscode=3472423899"
+  },
+  {
+    id: "2026121416-squid",
+    slot: "12월 14일 (월) 오후 4시",
+    mall: "롯데온",
+    cat: "meat",
+    title: "원양산 손질 급냉 통오징어 220g × 4팩 (880g)",
+    price: "14,850원",
+    ship: "무료배송",
+    note: "개별 진공포장 손질 오징어라 보관·조리 간편",
+    url: "https://www.lotteon.com/p/product/LO2714809087"
+  },
+  {
+    id: "2026121416-dumpling",
+    slot: "12월 14일 (월) 오후 4시",
+    mall: "네이버",
+    cat: "meal",
+    title: "더미식 한돈고기교자 1,015g×3 + 닭강정 + 볶음밥 4봉",
+    price: "20,090원",
+    ship: "무료배송",
+    note: "푸드쿠폰팩 적용 시 19,080원대 · 만두·구성 호평",
+    url: "https://m.brand.naver.com/harim_firstkitcken/products/13931958125"
+  },
+  {
+    id: "2026121416-sundubu",
+    slot: "12월 14일 (월) 오후 4시",
+    mall: "롯데온",
+    cat: "meal",
+    title: "피코크 순두부찌개 500g × 5팩 등",
+    price: "14,740원",
+    ship: "무료배송",
+    note: "냉동 쟁여두기 좋은 1인분 찌개류",
+    url: "https://www.lotteon.com/p/product/LO2630191254"
+  },
+
+  // 2026-12-14 13:00
+  {
+    id: "2026121413-egg",
+    slot: "12월 14일 (월) 오후 1시",
+    mall: "네이버",
+    cat: "meat",
+    title: "인생식탁 난각번호 1번 무항생제 유정란 20구",
+    price: "9,800원",
+    ship: "무료배송",
+    note: "자유방목 방사 유정란",
+    url: "https://naver.me/52a6hMlg"
+  },
+  {
+    id: "2026121413-apple",
+    slot: "12월 14일 (월) 오후 1시",
+    mall: "네이버",
+    cat: "fruit",
+    title: "세척사과 2kg (8~11과)",
+    price: "8,720원",
+    ship: "무료배송",
+    note: "선착순 쿠폰 적용가 (12/21까지 행사)",
+    url: "https://smartstore.naver.com/danongene/products/13812419728"
+  },
+  {
+    id: "2026121413-hyodon",
+    slot: "12월 14일 (월) 오후 1시",
+    mall: "G마켓",
+    cat: "fruit",
+    title: "제주 효돈감귤 로얄과 10kg",
+    price: "13,740원",
+    ship: "무료배송",
+    note: "중대과 옵션 선택 시 8,860원",
+    url: "https://m.gmarket.co.kr/vi/product/4931910476"
+  },
+  {
+    id: "2026121413-sweetpotato",
+    slot: "12월 14일 (월) 오후 1시",
+    mall: "G마켓",
+    cat: "fruit",
+    title: "못난이 꿀/호박 고구마 10kg",
+    price: "9,970원",
+    ship: "무료배송",
+    note: "대용량 가성비 10kg",
+    url: "https://item.gmarket.co.kr/Item?goodsCode=4928386588"
+  },
+  {
+    id: "2026121413-soymilk",
+    slot: "12월 14일 (월) 오후 1시",
+    mall: "네이버",
+    cat: "living",
+    title: "매일두유 99.9 950ml × 10팩",
+    price: "16,900원",
+    ship: "네멤 무료",
+    note: "무가당 950ml 대용량 10개입",
+    url: "https://naver.me/xxovvqoy"
+  },
+  {
+    id: "2026121413-water",
+    slot: "12월 14일 (월) 오후 1시",
+    mall: "네이버",
+    cat: "living",
+    title: "스파클 생수 2L × 24입",
+    price: "9,340원",
+    ship: "네멤 무료",
+    note: "페트당 약 389원",
+    url: "https://m.brand.naver.com/sparkle/products/548009416"
+  },
+
+  // 2026-12-14 10:00
+  {
+    id: "2026121410-mokjeonji",
+    slot: "12월 14일 (월) 오전 10시",
+    mall: "G마켓",
+    cat: "meat",
+    title: "프레시누리 목전지 250g × 8팩 (2kg)",
+    price: "14,360원",
+    ship: "무료배송",
+    note: "250g씩 소분 포장이라 냉동 보관·해동 편함 (펨코 추천 23)",
+    url: "https://item.gmarket.co.kr/Item?goodscode=2997276653"
+  },
+  {
+    id: "2026121410-chickenthigh",
+    slot: "12월 14일 (월) 오전 10시",
+    mall: "옥션",
+    cat: "meat",
+    title: "두메산골 냉장 닭다리살 정육 1kg + 1kg",
+    price: "15,900원",
+    ship: "무료배송",
+    note: "뼈 없는 정육 2kg · 구이·닭곰탕·닭갈비용",
+    url: "https://mitem.auction.co.kr/vip?itemNo=C410612370"
+  },
+  {
+    id: "2026121410-yukhoe",
+    slot: "12월 14일 (월) 오전 10시",
+    mall: "네이버",
+    cat: "meat",
+    title: "화려한우 육회 묶음팩 400g",
+    price: "15,910원",
+    ship: "네멤 무료",
+    note: "한우 육회 소스 포함 묶음팩",
+    url: "https://brand.naver.com/gorgeouscowofficial/products/5601213660"
+  },
+  {
+    id: "2026121410-ham",
+    slot: "12월 14일 (월) 오전 10시",
+    mall: "네이버",
+    cat: "meal",
+    title: "목우촌 주부9단 로스구이 250g × 4개",
+    price: "8,000원",
+    ship: "무료배송",
+    note: "네이버 푸드쿠폰 적용가",
+    url: "https://naver.me/5WObipYB"
+  },
+  {
+    id: "2026121410-nuts",
+    slot: "12월 14일 (월) 오전 10시",
+    mall: "G마켓",
+    cat: "fruit",
+    title: "그린너츠 하루견과 스마트플러스 18g × 100봉",
+    price: "26,790원",
+    ship: "무료배송",
+    note: "1봉당 약 268원",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4602975005"
+  },
+  {
+    id: "2026121410-muan",
+    slot: "12월 14일 (월) 오전 10시",
+    mall: "G마켓",
+    cat: "fruit",
+    title: "2026년산 무안 황토 꿀고구마 특상 8kg",
+    price: "14,940원",
+    ship: "무료배송",
+    note: "특상 등급 8kg",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4076031472"
+  },
+
+  // 2026-12-13 22:00
+  {
+    id: "2026121322-porkbelly",
+    slot: "12월 13일 (일) 밤 10시",
+    mall: "G마켓",
+    cat: "meat",
+    title: "1+등급 한돈 구이용 삼겹살 1kg",
+    price: "14,800원",
+    ship: "무료배송",
+    note: "국내산 1+등급 구이용",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4932267717"
+  },
+  {
+    id: "2026121322-duck",
+    slot: "12월 13일 (일) 밤 10시",
+    mall: "네이버",
+    cat: "meat",
+    title: "국내산 정담은 무항생제 오리로스 1kg+1kg (총 2kg)",
+    price: "19,900원",
+    ship: "무료배송",
+    note: "무항생제 국내산 오리로스",
+    url: "https://m.smartstore.naver.com/doyeonfnb/products/13918059456"
+  },
+  {
+    id: "2026121322-salmon",
+    slot: "12월 13일 (일) 밤 10시",
+    mall: "G마켓",
+    cat: "meat",
+    title: "노르웨이 생연어 슈페리얼등급 1kg",
+    price: "27,990원",
+    ship: "무료배송",
+    note: "50명 선착순 특가",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4930630992"
+  },
+  {
+    id: "2026121322-mandarin5",
+    slot: "12월 13일 (일) 밤 10시",
+    mall: "톡딜",
+    cat: "fruit",
+    title: "제주 서귀포 조생 감귤 로얄과 5kg",
+    price: "11,900원",
+    ship: "무료배송",
+    note: "알림받기 500원 쿠폰 적용",
+    url: "https://store.kakao.com/alldayfruit/products/819723258"
+  },
+  {
+    id: "2026121322-mandu",
+    slot: "12월 13일 (일) 밤 10시",
+    mall: "네이버",
+    cat: "meal",
+    title: "부산 연경 중화군만두 1kg",
+    price: "9,900원",
+    ship: "무료배송",
+    note: "2kg 구매 시 14,900원",
+    url: "https://brand.naver.com/lohasmart/products/6440901728"
+  },
+  {
+    id: "2026121322-sausage",
+    slot: "12월 13일 (일) 밤 10시",
+    mall: "G마켓",
+    cat: "meal",
+    title: "육식토끼 닭가슴살 소시지 80g × 30팩",
+    price: "23,970원",
+    ship: "무료배송",
+    note: "1팩당 약 799원",
+    url: "https://item.gmarket.co.kr/Item?goodscode=1961529726"
+  }
+];
+
+const CAT_LABELS = {
+  meat: "🥩 고기·수산",
+  fruit: "🍎 과일·간식",
+  meal: "🍲 간편식·반찬",
+  living: "🧻 생필품·수건"
+};
+
+let currentCat = "all";
+let pinOnly = false;
+let hideDone = false;
+let query = "";
+
+function isPinned(id) {
+  return localStorage.getItem("hotdeal_pin_" + id) === "1";
+}
+function isDone(id) {
+  return localStorage.getItem("hotdeal_done_" + id) === "1";
+}
+function togglePin(id) {
+  const next = !isPinned(id);
+  if (next) localStorage.setItem("hotdeal_pin_" + id, "1");
+  else localStorage.removeItem("hotdeal_pin_" + id);
+  render();
+}
+function toggleDone(id) {
+  const next = !isDone(id);
+  if (next) localStorage.setItem("hotdeal_done_" + id, "1");
+  else localStorage.removeItem("hotdeal_done_" + id);
+  render();
+}
+
+function updateStats() {
+  let pinCnt = 0;
+  let doneCnt = 0;
+  for (const d of DEALS) {
+    if (isPinned(d.id)) pinCnt++;
+    if (isDone(d.id)) doneCnt++;
+  }
+  document.getElementById("statTotal").textContent = DEALS.length;
+  document.getElementById("statPin").textContent = pinCnt;
+  document.getElementById("statDone").textContent = doneCnt;
+}
+
+function render() {
+  updateStats();
+  const q = query.trim().toLowerCase();
+  const filtered = DEALS.filter(d => {
+    if (currentCat !== "all" && d.cat !== currentCat) return false;
+    if (pinOnly && !isPinned(d.id)) return false;
+    if (hideDone && isDone(d.id)) return false;
+    if (q) {
+      const hay = (d.title + " " + d.mall + " " + d.note + " " + (CAT_LABELS[d.cat] || "")).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("visibleCount").textContent = `${filtered.length}건 표시 중`;
+
+  const board = document.getElementById("board");
+  if (filtered.length === 0) {
+    board.innerHTML = `<div class="empty"><div class="empty-icon">🛍️</div><div>조건에 맞는 핫딜이 없어요.</div></div>`;
+    return;
+  }
+
+  const groups = [];
+  const map = new Map();
+  for (const d of filtered) {
+    if (!map.has(d.slot)) {
+      const arr = [];
+      map.set(d.slot, arr);
+      groups.push({ slot: d.slot, items: arr });
+    }
+    map.get(d.slot).push(d);
+  }
+
+  board.innerHTML = groups.map(g => `
+    <section class="slot-group">
+      <div class="slot-head">
+        <div class="slot-title"><span class="slot-dot"></span>${g.slot}</div>
+        <div class="slot-count">${g.items.length}건</div>
+      </div>
+      <div class="grid">
+        ${g.items.map(d => {
+          const pinned = isPinned(d.id);
+          const done = isDone(d.id);
+          return `
+            <article class="card ${pinned ? "is-pinned" : ""} ${done ? "is-done" : ""}">
+              <div>
+                <div class="card-top">
+                  <div class="badges">
+                    <span class="mall-tag">${d.mall}</span>
+                    <span class="cat-tag">${CAT_LABELS[d.cat] || ""}</span>
+                  </div>
+                </div>
+                <h2 class="deal-title">${d.title}</h2>
+                <div class="price-row">
+                  <span class="price">${d.price}</span>
+                  <span class="ship">${d.ship}</span>
+                </div>
+                <p class="deal-note">${d.note}</p>
+              </div>
+              <div class="card-actions">
+                <button class="icon-btn ${pinned ? "pinned" : ""}" type="button" onclick="togglePin('${d.id}')">
+                  ${pinned ? "★ 찜함" : "☆ 찜"}
+                </button>
+                <button class="icon-btn ${done ? "done" : ""}" type="button" onclick="toggleDone('${d.id}')">
+                  ${done ? "✓ 완료" : "완료"}
+                </button>
+                <a class="go-btn" href="${d.url}" target="_blank" rel="noopener">보러가기 →</a>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `).join("");
+}
+
+document.getElementById("catChips").addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll("#catChips .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  currentCat = btn.dataset.cat;
+  render();
+});
+
+const searchInput = document.getElementById("searchInput");
+const clearBtn = document.getElementById("clearSearch");
+searchInput.addEventListener("input", () => {
+  query = searchInput.value;
+  clearBtn.classList.toggle("show", query.length > 0);
+  render();
+});
+clearBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  query = "";
+  clearBtn.classList.remove("show");
+  render();
+});
+
+document.getElementById("pinOnlyBtn").addEventListener("click", (e) => {
+  pinOnly = !pinOnly;
+  e.currentTarget.classList.toggle("active", pinOnly);
+  render();
+});
+
+document.getElementById("hideDoneCheck").addEventListener("change", (e) => {
+  hideDone = e.target.checked;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
