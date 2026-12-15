@@ -210,14 +210,35 @@
     color: var(--surface);
   }
 
+  /* 날짜 필터 & 상태 필터 */
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-right: 2px;
+    flex-shrink: 0;
+  }
+  
   .subfilters {
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
+    padding-top: 4px;
+    border-top: 1px dashed var(--line);
   }
+
   .chip {
-    padding: 5px 10px;
+    padding: 6px 11px;
     border-radius: 8px;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -226,8 +247,9 @@
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     user-select: none;
+    flex-shrink: 0;
   }
   .chip.active {
     background: var(--pin-soft);
@@ -264,7 +286,7 @@
     background: linear-gradient(to bottom, var(--surface), var(--pin-soft) 300%);
   }
   .card.is-done {
-    opacity: 0.6;
+    opacity: 0.65;
     background: var(--surface-2);
   }
 
@@ -418,15 +440,14 @@
   }
 
   .empty-box {
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 16px;
+    padding: 36px 16px;
     text-align: center;
-    padding: 48px 16px;
     color: var(--ink-muted);
     font-size: 14px;
-  }
-  .empty-box span {
-    font-size: 32px;
-    display: block;
-    margin-bottom: 8px;
+    display: none;
   }
 </style>
 </head>
@@ -438,7 +459,7 @@
         <div class="brand-icon">🎁</div>
         <div>
           <h1 class="brand-title">오늘의 체험단 보드</h1>
-          <div class="brand-sub">맘카페 · 리뷰노트 · 인스타 서평단 모아보기</div>
+          <div class="brand-sub">맘카페 · 리뷰노트 · 인스타 서평단 모아보기 (12/15 갱신)</div>
         </div>
       </div>
       <div class="action-box">
@@ -456,24 +477,43 @@
       <input type="text" id="searchInput" placeholder="상품명, 브랜드, 옵션, 지역으로 검색..." oninput="onSearch()">
     </div>
 
+    <!-- 1. 분류 카테고리 탭 -->
     <div class="tabs-row">
       <button type="button" class="tab-btn active" onclick="setCategory('all')" id="tab-all">
-        전체 <span class="tab-badge">29</span>
+        전체 <span class="tab-badge">30</span>
       </button>
       <button type="button" class="tab-btn" onclick="setCategory('mom')" id="tab-mom">
-        맘카페 <span class="tab-badge">12</span>
+        맘카페 <span class="tab-badge">9</span>
       </button>
       <button type="button" class="tab-btn" onclick="setCategory('delivery')" id="tab-delivery">
-        무료 배송형 <span class="tab-badge">8</span>
+        무료 배송형 <span class="tab-badge">10</span>
       </button>
       <button type="button" class="tab-btn" onclick="setCategory('visit')" id="tab-visit">
-        방문형 (도보권) <span class="tab-badge">3</span>
+        방문형 (도보권) <span class="tab-badge">5</span>
       </button>
       <button type="button" class="tab-btn" onclick="setCategory('book')" id="tab-book">
         6세 서평단 <span class="tab-badge">6</span>
       </button>
     </div>
 
+    <!-- 2. 마감일 날짜 필터 -->
+    <div class="filter-row">
+      <span class="filter-label">📅 마감일:</span>
+      <div class="chip active" id="chip-due-all" onclick="setDateFilter('all')">
+        전체 일정
+      </div>
+      <div class="chip" id="chip-due-today" onclick="setDateFilter('today')">
+        ⏰ 오늘 마감/발표 (8)
+      </div>
+      <div class="chip" id="chip-due-tomorrow" onclick="setDateFilter('tomorrow')">
+        ⏳ 내일 마감 (8)
+      </div>
+      <div class="chip" id="chip-due-later" onclick="setDateFilter('later')">
+        🌱 마감 여유 (14)
+      </div>
+    </div>
+
+    <!-- 3. 상태 서브필터 -->
     <div class="subfilters">
       <div class="chip" id="chip-picked" onclick="toggleFilter('picked')">
         ⭐ 내가 찜한 것만 (<span id="count-picked">0</span>)
@@ -485,7 +525,445 @@
   </div>
 
   <div class="cards-grid" id="cardsGrid">
-    <div class="card" id="card-mom_birak_vege" data-id="mom_birak_vege" data-cat="mom" data-search="[비락] 야채사랑 미니 저당 100인 모집 140ml × 24개입 종이팩 1박스. 6세 지한이 간식 및 종이팩 과채주스로 안성맞춤! 맘스홀릭 카페1 + sns1 🍎 저당 사과맛 🍇 저당 백포도맛">
+    <div class="card" id="card-visit_ohmyblog_441207" data-id="visit_ohmyblog_441207" data-cat="visit" data-due="today" data-search="[메디앤컬필라테스] 온천장점 믹스레슨 + 지원금 2만원 온천장역 도보 7분 (패밀리외과병원 5층). 믹스레슨(개인2+단체8) 또는 개인레슨 1회 + 리뷰 후 지원금 20,000원! 오마이블로그 온천장역 도보 7분 🧘 믹스레슨 (개인2+단체8) 🧘 개인레슨 1회">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">오마이블로그</span>
+            <span class="tag tag-channel">온천장역 도보 7분</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">⏰ 오늘 마감 (12/15)</span>
+        </div>
+        <h2 class="card-title">[메디앤컬필라테스] 온천장점 믹스레슨 + 지원금 2만원</h2>
+        <p class="card-desc">온천장역 도보 7분 (패밀리외과병원 5층). 믹스레슨(개인2+단체8) 또는 개인레슨 1회 + 리뷰 후 지원금 20,000원!</p>
+        
+          <div class="opt-box">
+            <div class="opt-title">
+              <span>✨ 종류/옵션 선택:</span>
+              <span class="opt-status" style="font-weight:400;">(원하는 항목 탭)</span>
+            </div>
+            <div class="opt-chips">
+              <button type="button" class="opt-chip" data-opt="🧘 믹스레슨 (개인2+단체8)" onclick="selectOption('visit_ohmyblog_441207', this)">🧘 믹스레슨 (개인2+단체8)</button><button type="button" class="opt-chip" data-opt="🧘 개인레슨 1회" onclick="selectOption('visit_ohmyblog_441207', this)">🧘 개인레슨 1회</button>
+            </div>
+          </div>
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>혜택 구분</span>
+          <span class="meta-quota">레슨 전액 지원 + 2만 원 지원금</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://ohmyblog.co.kr/user/productDetail?app_seq=441207" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('visit_ohmyblog_441207')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('visit_ohmyblog_441207')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-visit_rn_1594766" data-id="visit_rn_1594766" data-cat="visit" data-due="tomorrow" data-search="[고양이무마취미용] 냥지곤지 무마취미용+목욕 1회 명륜역 도보 6분 (온천동 2층). 샵 미용 경험 있는 8개월~9세 고양이 무마취 미용+목욕 1회 무료 체험! 리뷰노트 명륜역 도보 6분 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">명륜역 도보 6분</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">⏳ 내일 마감 (12/16)</span>
+        </div>
+        <h2 class="card-title">[고양이무마취미용] 냥지곤지 무마취미용+목욕 1회</h2>
+        <p class="card-desc">명륜역 도보 6분 (온천동 2층). 샵 미용 경험 있는 8개월~9세 고양이 무마취 미용+목욕 1회 무료 체험!</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>신청 현황</span>
+          <span class="meta-quota">신청 7 / 모집 5 (선정 확률 높음)</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1594766" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('visit_rn_1594766')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('visit_rn_1594766')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-visit_rn_1588468" data-id="visit_rn_1588468" data-cat="visit" data-due="tomorrow" data-search="[쪽신치왕] 동래점 직화쪽갈비반판 식사권 명륜역 도보 13분 (온천동 1층). 직화쪽갈비반판(32,900원) 식사권 제공 (메뉴 변경 가능). 리뷰노트 명륜역 도보 13분 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">명륜역 도보 13분</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">⏳ 내일 마감 (12/16)</span>
+        </div>
+        <h2 class="card-title">[쪽신치왕] 동래점 직화쪽갈비반판 식사권</h2>
+        <p class="card-desc">명륜역 도보 13분 (온천동 1층). 직화쪽갈비반판(32,900원) 식사권 제공 (메뉴 변경 가능).</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>신청 현황</span>
+          <span class="meta-quota">신청 35 / 모집 20 (대규모 모집)</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1588468" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('visit_rn_1588468')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('visit_rn_1588468')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-visit_rn_1585786" data-id="visit_rn_1585786" data-cat="visit" data-due="later" data-search="[아이덴 스터디카페] 명륜점 12시간 당일권+간식 명륜역 도보 13분. 조용히 집중할 프리미엄 학습 공간 12시간 이용권 및 무료 스낵바. 리뷰노트 명륜역 도보 13분 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">명륜역 도보 13분</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">📅 ~12/18 마감</span>
+        </div>
+        <h2 class="card-title">[아이덴 스터디카페] 명륜점 12시간 당일권+간식</h2>
+        <p class="card-desc">명륜역 도보 13분. 조용히 집중할 프리미엄 학습 공간 12시간 이용권 및 무료 스낵바.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>신청 현황</span>
+          <span class="meta-quota">신청 4 / 모집 10</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1585786" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('visit_rn_1585786')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('visit_rn_1585786')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-visit_rn_1586034" data-id="visit_rn_1586034" data-cat="visit" data-due="later" data-search="[아이덴 스터디카페] 온천장역점 12시간 당일권+간식 온천장역 도보 8분. 12시간 당일권 + 무료 간식 및 프리미엄 편의시설 이용. 리뷰노트 온천장역 도보 8분 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">온천장역 도보 8분</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">📅 ~12/18 마감</span>
+        </div>
+        <h2 class="card-title">[아이덴 스터디카페] 온천장역점 12시간 당일권+간식</h2>
+        <p class="card-desc">온천장역 도보 8분. 12시간 당일권 + 무료 간식 및 프리미엄 편의시설 이용.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>신청 현황</span>
+          <span class="meta-quota">신청 5 / 모집 10</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1586034" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('visit_rn_1586034')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('visit_rn_1586034')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-rn_1579034" data-id="rn_1579034" data-cat="delivery" data-due="today" data-search="[콜레가드] 닥터샐로랩 30정 (홍국·코엔자임Q10) 42,000원 상당 건강기능식품 한 달 치 본품 무료 배송. 리뷰노트 네이버 블로그 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">네이버 블로그</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">⏰ 오늘 마감 (12/15)</span>
+        </div>
+        <h2 class="card-title">[콜레가드] 닥터샐로랩 30정 (홍국·코엔자임Q10)</h2>
+        <p class="card-desc">42,000원 상당 건강기능식품 한 달 치 본품 무료 배송.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>신청 현황</span>
+          <span class="meta-quota">신청 456 / 모집 7</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1579034" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('rn_1579034')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('rn_1579034')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-rn_1575430" data-id="rn_1575430" data-cat="delivery" data-due="today" data-search="[나린타라] 나린-7 순수 온열패치 본품 겨울철 피로 회복과 온열 관리를 위한 부착형 온열 릴랙스 패치 본품 제공. 리뷰노트 네이버 블로그 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">네이버 블로그</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">⏰ 오늘 마감 (12/15)</span>
+        </div>
+        <h2 class="card-title">[나린타라] 나린-7 순수 온열패치 본품</h2>
+        <p class="card-desc">겨울철 피로 회복과 온열 관리를 위한 부착형 온열 릴랙스 패치 본품 제공.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>신청 현황</span>
+          <span class="meta-quota">신청 1,123 / 모집 5</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1575430" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('rn_1575430')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('rn_1575430')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-rn_1575457" data-id="rn_1575457" data-cat="delivery" data-due="today" data-search="[나린타라] 나린-7 쑥 온열패치 본품 천연 쑥 성분이 함유된 한방 온열 릴랙스 패치 세트. 리뷰노트 네이버 블로그 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">네이버 블로그</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">⏰ 오늘 마감 (12/15)</span>
+        </div>
+        <h2 class="card-title">[나린타라] 나린-7 쑥 온열패치 본품</h2>
+        <p class="card-desc">천연 쑥 성분이 함유된 한방 온열 릴랙스 패치 세트.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>신청 현황</span>
+          <span class="meta-quota">신청 915 / 모집 5</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1575457" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('rn_1575457')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('rn_1575457')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-rn_1580317" data-id="rn_1580317" data-cat="delivery" data-due="tomorrow" data-search="[웰투게더] 크로키 악어 육포 2봉 (호박+고구마) 희소 특수 단백질 악어 고기로 만든 건강 영양 육포 100g 2봉 세트. 리뷰노트 인스타그램 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">인스타그램</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">⏳ 내일 마감 (12/16)</span>
+        </div>
+        <h2 class="card-title">[웰투게더] 크로키 악어 육포 2봉 (호박+고구마)</h2>
+        <p class="card-desc">희소 특수 단백질 악어 고기로 만든 건강 영양 육포 100g 2봉 세트.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>신청 현황</span>
+          <span class="meta-quota">신청 113 / 모집 10 (경쟁률 매우 낮음)</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1580317" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('rn_1580317')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('rn_1580317')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-rn_1588220" data-id="rn_1588220" data-cat="delivery" data-due="tomorrow" data-search="[민구밥상] 수제 무생채 1.4kg (기본+매운맛) 22,500원 상당 아삭아삭한 밥도둑 수제 무생채 기본 700g + 매운맛 700g 세트. 리뷰노트 인스타그램 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">인스타그램</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">⏳ 내일 마감 (12/16)</span>
+        </div>
+        <h2 class="card-title">[민구밥상] 수제 무생채 1.4kg (기본+매운맛)</h2>
+        <p class="card-desc">22,500원 상당 아삭아삭한 밥도둑 수제 무생채 기본 700g + 매운맛 700g 세트.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>신청 현황</span>
+          <span class="meta-quota">신청 229 / 모집 10</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1588220" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('rn_1588220')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('rn_1588220')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-rn_1588395" data-id="rn_1588395" data-cat="delivery" data-due="tomorrow" data-search="[펫피투개더] 반려동물 커스텀 일러스트 액자 17,900원 상당. 소중한 반려묘 사진으로 제작하는 세상에 단 하나뿐인 커스텀 액자! 리뷰노트 네이버 블로그 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">네이버 블로그</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">⏳ 내일 마감 (12/16)</span>
+        </div>
+        <h2 class="card-title">[펫피투개더] 반려동물 커스텀 일러스트 액자</h2>
+        <p class="card-desc">17,900원 상당. 소중한 반려묘 사진으로 제작하는 세상에 단 하나뿐인 커스텀 액자!</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>신청 현황</span>
+          <span class="meta-quota">신청 255 / 모집 10</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1588395" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('rn_1588395')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('rn_1588395')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-rn_1580261" data-id="rn_1580261" data-cat="delivery" data-due="tomorrow" data-search="[보울대학교] 시티볼 서울 식기 본품 택1 감성적인 서울 디자인의 프리미엄 도자기 시티볼 식기 (벚꽃 / 불꽃 택1). 리뷰노트 네이버 블로그 🌸 벚꽃 시티볼 🎆 불꽃 시티볼">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">네이버 블로그</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">⏳ 내일 마감 (12/16)</span>
+        </div>
+        <h2 class="card-title">[보울대학교] 시티볼 서울 식기 본품 택1</h2>
+        <p class="card-desc">감성적인 서울 디자인의 프리미엄 도자기 시티볼 식기 (벚꽃 / 불꽃 택1).</p>
+        
+          <div class="opt-box">
+            <div class="opt-title">
+              <span>✨ 종류/옵션 선택:</span>
+              <span class="opt-status" style="font-weight:400;">(원하는 항목 탭)</span>
+            </div>
+            <div class="opt-chips">
+              <button type="button" class="opt-chip" data-opt="🌸 벚꽃 시티볼" onclick="selectOption('rn_1580261', this)">🌸 벚꽃 시티볼</button><button type="button" class="opt-chip" data-opt="🎆 불꽃 시티볼" onclick="selectOption('rn_1580261', this)">🎆 불꽃 시티볼</button>
+            </div>
+          </div>
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>신청 현황</span>
+          <span class="meta-quota">신청 441 / 모집 10</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1580261" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('rn_1580261')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('rn_1580261')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-rn_1580324" data-id="rn_1580324" data-cat="delivery" data-due="tomorrow" data-search="[오바랩] 추억의 삼각 카스테라 5개입 세트 부드럽고 달콤한 우유 크림이 듬뿍 들어간 추억의 삼각 카스테라 5봉 세트. 리뷰노트 네이버 블로그 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">네이버 블로그</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">⏳ 내일 마감 (12/16)</span>
+        </div>
+        <h2 class="card-title">[오바랩] 추억의 삼각 카스테라 5개입 세트</h2>
+        <p class="card-desc">부드럽고 달콤한 우유 크림이 듬뿍 들어간 추억의 삼각 카스테라 5봉 세트.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>신청 현황</span>
+          <span class="meta-quota">신청 1,527 / 모집 50 (대규모 모집)</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1580324" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('rn_1580324')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('rn_1580324')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-rn_1587511" data-id="rn_1587511" data-cat="delivery" data-due="tomorrow" data-search="[이지페이스] NEW 이지페이스10 15만원 상당 15만 원 상당의 프리미엄 안면 뷰티 탄력 디바이스/스킨케어 세트. 리뷰노트 네이버 블로그 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">네이버 블로그</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">⏳ 내일 마감 (12/16)</span>
+        </div>
+        <h2 class="card-title">[이지페이스] NEW 이지페이스10 15만원 상당</h2>
+        <p class="card-desc">15만 원 상당의 프리미엄 안면 뷰티 탄력 디바이스/스킨케어 세트.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>신청 현황</span>
+          <span class="meta-quota">신청 814 / 모집 10</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1587511" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('rn_1587511')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('rn_1587511')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-rn_1579730" data-id="rn_1579730" data-cat="delivery" data-due="today" data-search="[엄마회사] 사랑해 돈까스소스 500g (신청완료) 국내산 생채소와 과일로 만든 건강한 프리미엄 수제 돈까스 소스 500g. (신청완료) 리뷰노트 네이버 블로그 " data-default-done="true">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-review">리뷰노트</span>
+            <span class="tag tag-channel">네이버 블로그</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">🎉 오늘 발표 (12/15)</span>
+        </div>
+        <h2 class="card-title">[엄마회사] 사랑해 돈까스소스 500g (신청완료)</h2>
+        <p class="card-desc">국내산 생채소와 과일로 만든 건강한 프리미엄 수제 돈까스 소스 500g. (신청완료)</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>진행 상태</span>
+          <span class="meta-quota">신청 완료 · 413/50 (오늘 발표)</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.reviewnote.co.kr/campaigns/1579730" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('rn_1579730')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('rn_1579730')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-mom_birak_vege" data-id="mom_birak_vege" data-cat="mom" data-due="later" data-search="[비락] 야채사랑 미니 저당 100인 모집 (신청완료) 140mL × 24개입 종이팩 1박스. 6세 지한이 간식 및 저당 과채주스 (사과맛으로 제출완료). 맘스홀릭 카페1 + SNS1 🍎 저당 사과맛 🍇 저당 백포도맛" data-default-done="true">
       <div>
         <div class="card-header">
           <div class="tags">
@@ -493,10 +971,10 @@
             <span class="tag tag-channel">카페1 + SNS1</span>
             <span class="tag tag-opt" style="display:none;"></span>
           </div>
-          <span class="tag tag-deadline">~12/20 (일)</span>
+          <span class="tag tag-deadline">📅 ~12/20 (일) 마감</span>
         </div>
-        <h2 class="card-title">[비락] 야채사랑 미니 저당 100인 모집</h2>
-        <p class="card-desc">140mL × 24개입 종이팩 1박스. 6세 지한이 간식 및 종이팩 과채주스로 안성맞춤!</p>
+        <h2 class="card-title">[비락] 야채사랑 미니 저당 100인 모집 (신청완료)</h2>
+        <p class="card-desc">140mL × 24개입 종이팩 1박스. 6세 지한이 간식 및 저당 과채주스 (사과맛으로 제출완료).</p>
         
           <div class="opt-box">
             <div class="opt-title">
@@ -511,7 +989,7 @@
       <div>
         <div class="card-meta">
           <span>모집 규모</span>
-          <span class="meta-quota">100명 모집</span>
+          <span class="meta-quota">100명 모집 · 폼 제출완료</span>
         </div>
         <div class="card-footer">
           <a href="https://cafe.naver.com/imsanbu/80740890" class="btn-link">공고 바로가기 ↗</a>
@@ -522,18 +1000,18 @@
         </div>
       </div>
     </div>
-    <div class="card" id="card-mom_todo_app" data-id="mom_todo_app" data-cat="mom" data-search="[토도] 토도한글 / 토도영어 / 토도수학 앱 30인 토도 앱 30일 이용권. 6세 아이 한글/영어/수학 기초 다지기 추천! 맘스홀릭 카페1 + sns1 토도한글 토도영어 토도수학">
+    <div class="card" id="card-mom_todo_app" data-id="mom_todo_app" data-cat="mom" data-due="later" data-search="[토도] 토도한글 / 토도영어 / 토도수학 앱 30인 (신청완료) 6세 지한이 한글 흥미 맞춤! 태블릿 학습 토도한글 30일 이용권 (라미라미냥 제출완료). 맘스홀릭 카페2 + 블로그2 토도한글 토도영어 토도수학" data-default-done="true">
       <div>
         <div class="card-header">
           <div class="tags">
             <span class="tag tag-mom">맘스홀릭</span>
-            <span class="tag tag-channel">카페1 + SNS1</span>
+            <span class="tag tag-channel">카페2 + 블로그2</span>
             <span class="tag tag-opt" style="display:none;"></span>
           </div>
-          <span class="tag tag-deadline">~12/20 (일)</span>
+          <span class="tag tag-deadline">📅 ~12/20 (일) 마감</span>
         </div>
-        <h2 class="card-title">[토도] 토도한글 / 토도영어 / 토도수학 앱 30인</h2>
-        <p class="card-desc">토도 앱 30일 이용권. 6세 아이 한글/영어/수학 기초 다지기 추천!</p>
+        <h2 class="card-title">[토도] 토도한글 / 토도영어 / 토도수학 앱 30인 (신청완료)</h2>
+        <p class="card-desc">6세 지한이 한글 흥미 맞춤! 태블릿 학습 토도한글 30일 이용권 (라미라미냥 제출완료).</p>
         
           <div class="opt-box">
             <div class="opt-title">
@@ -548,7 +1026,7 @@
       <div>
         <div class="card-meta">
           <span>모집 규모</span>
-          <span class="meta-quota">30명 모집</span>
+          <span class="meta-quota">30명 모집 · 폼 제출완료</span>
         </div>
         <div class="card-footer">
           <a href="https://cafe.naver.com/imsanbu/80740930" class="btn-link">공고 바로가기 ↗</a>
@@ -559,204 +1037,18 @@
         </div>
       </div>
     </div>
-    <div class="card" id="card-mom_sesame_pesto" data-id="mom_sesame_pesto" data-cat="mom" data-search="[농심태경] 한국 원물 &#x27;깻잎페스토&#x27; 체험단 서양 페스토 기법과 향긋한 깻잎의 만남. 파스타, 샐러드, 고기 요리 만능 소스! 맘스홀릭 카페1 + sns1 ">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-mom">맘스홀릭</span>
-            <span class="tag tag-channel">카페1 + SNS1</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/20 (일)</span>
-        </div>
-        <h2 class="card-title">[농심태경] 한국 원물 &#x27;깻잎페스토&#x27; 체험단</h2>
-        <p class="card-desc">서양 페스토 기법과 향긋한 깻잎의 만남. 파스타, 샐러드, 고기 요리 만능 소스!</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">다수인원 모집</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://cafe.naver.com/imsanbu/80740824" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('mom_sesame_pesto')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('mom_sesame_pesto')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-mom_pulmuone_meal" data-id="mom_pulmuone_meal" data-cat="mom" data-search="[풀무원] 디자인밀 211당케어식단 체험단 맛있게 관리하는 당케어 건강 식단 세트. 맘스홀릭 카페1 + 블로그1 식단 3종 세트 식단 5종 세트">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-mom">맘스홀릭</span>
-            <span class="tag tag-channel">카페1 + 블로그1</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/20 (일)</span>
-        </div>
-        <h2 class="card-title">[풀무원] 디자인밀 211당케어식단 체험단</h2>
-        <p class="card-desc">맛있게 관리하는 당케어 건강 식단 세트.</p>
-        
-          <div class="opt-box">
-            <div class="opt-title">
-              <span>✨ 종류/옵션 선택:</span>
-              <span class="opt-status" style="font-weight:400;">(원하는 항목 탭)</span>
-            </div>
-            <div class="opt-chips">
-              <button type="button" class="opt-chip" data-opt="식단 3종 세트" onclick="selectOption('mom_pulmuone_meal', this)">식단 3종 세트</button><button type="button" class="opt-chip" data-opt="식단 5종 세트" onclick="selectOption('mom_pulmuone_meal', this)">식단 5종 세트</button>
-            </div>
-          </div>
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">50명 모집</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://cafe.naver.com/imsanbu/80740878" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('mom_pulmuone_meal')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('mom_pulmuone_meal')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-mom_pureground_sun" data-id="mom_pureground_sun" data-cat="mom" data-search="[퓨어그라운드] 온가족 라이스 마일드 선크림 4종 선크림 2개 + 핸드크림 2개 세트. 온가족 순한 쌀 성분 자외선 차단제. 맘스홀릭 카페1 + 인스타1 ">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-mom">맘스홀릭</span>
-            <span class="tag tag-channel">카페1 + 인스타1</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/20 (일)</span>
-        </div>
-        <h2 class="card-title">[퓨어그라운드] 온가족 라이스 마일드 선크림 4종</h2>
-        <p class="card-desc">선크림 2개 + 핸드크림 2개 세트. 온가족 순한 쌀 성분 자외선 차단제.</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">100명 모집</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://cafe.naver.com/imsanbu/80740866" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('mom_pureground_sun')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('mom_pureground_sun')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-mom_cass_zero" data-id="mom_cass_zero" data-cat="mom" data-search="[카스] new 카스 올제로 라임 논알콜 체험단 알코올·당류·칼로리 제로! 상큼한 천연 라임향이 살아있는 무알콜 맥주. 맘스홀릭 카페1 + sns1 355ml 1박스 500ml 1박스">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-mom">맘스홀릭</span>
-            <span class="tag tag-channel">카페1 + SNS1</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/20 (일)</span>
-        </div>
-        <h2 class="card-title">[카스] NEW 카스 올제로 라임 논알콜 체험단</h2>
-        <p class="card-desc">알코올·당류·칼로리 제로! 상큼한 천연 라임향이 살아있는 무알콜 맥주.</p>
-        
-          <div class="opt-box">
-            <div class="opt-title">
-              <span>✨ 종류/옵션 선택:</span>
-              <span class="opt-status" style="font-weight:400;">(원하는 항목 탭)</span>
-            </div>
-            <div class="opt-chips">
-              <button type="button" class="opt-chip" data-opt="355ml 1박스" onclick="selectOption('mom_cass_zero', this)">355ml 1박스</button><button type="button" class="opt-chip" data-opt="500ml 1박스" onclick="selectOption('mom_cass_zero', this)">500ml 1박스</button>
-            </div>
-          </div>
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">100명 이상</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://cafe.naver.com/imsanbu/80741148" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('mom_cass_zero')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('mom_cass_zero')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-mom_biogaia_drop" data-id="mom_biogaia_drop" data-cat="mom" data-search="[바이오가이아] 이지드롭 유산균&amp;비타민d 황금변 유산균과 비타민d를 하루 한 번 드롭으로 챙기는 액상 유산균. 맘스홀릭 카페1 + sns1 ">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-mom">맘스홀릭</span>
-            <span class="tag tag-channel">카페1 + SNS1</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/20 (일)</span>
-        </div>
-        <h2 class="card-title">[바이오가이아] 이지드롭 유산균&amp;비타민D</h2>
-        <p class="card-desc">황금변 유산균과 비타민D를 하루 한 번 드롭으로 챙기는 액상 유산균.</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">100명 모집</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://cafe.naver.com/imsanbu/80740865" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('mom_biogaia_drop')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('mom_biogaia_drop')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-mom_evian_event" data-id="mom_evian_event" data-cat="mom" data-search="[에비앙] 블루이 프리미엄 생수 330ml 소문내기 신세계 상품권 5만원(3명), 에비앙 24개(17명). 후기 작성 없는 소문내기 이벤트! 맘스홀릭 소문내기 ">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-mom">맘스홀릭</span>
-            <span class="tag tag-channel">소문내기</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/20 (일)</span>
-        </div>
-        <h2 class="card-title">[에비앙] 블루이 프리미엄 생수 330ml 소문내기</h2>
-        <p class="card-desc">신세계 상품권 5만원(3명), 에비앙 24개(17명). 후기 작성 없는 소문내기 이벤트!</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">20명 추첨</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://cafe.naver.com/imsanbu/80740886" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('mom_evian_event')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('mom_evian_event')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-mom_miz_broom" data-id="mom_miz_broom" data-cat="mom" data-search="[오호이] 브룸 미니카 이동식 휴지통 &amp; 빨래바구니 바퀴가 달려 어디든 이동 편리한 2칸 빨래바구니 &amp; 대용량 슬림 휴지통. 미즈넷 카페 + 블로그 🧺 2칸 빨래바구니 🗑️ 슬림 이동식 휴지통">
+    <div class="card" id="card-mom_miz_broom" data-id="mom_miz_broom" data-cat="mom" data-due="later" data-search="[오호이] 소트 2칸 대용량 이동식 빨래바구니 (신청완료) 분리 세탁과 깔끔한 빨래 정리에 탁월한 2칸 대용량 이동식 바구니 (라미냥 제출완료). 미즈넷 블로그 후기 🧺 소트 2칸 이동식 빨래바구니 🗑️ 브룸 미니카 휴지통" data-default-done="true">
       <div>
         <div class="card-header">
           <div class="tags">
             <span class="tag tag-mom">미즈넷</span>
-            <span class="tag tag-channel">카페 + 블로그</span>
+            <span class="tag tag-channel">블로그 후기</span>
             <span class="tag tag-opt" style="display:none;"></span>
           </div>
-          <span class="tag tag-deadline">~12/17 (목)</span>
+          <span class="tag tag-deadline">📅 ~12/17 (목) 마감</span>
         </div>
-        <h2 class="card-title">[오호이] 브룸 미니카 이동식 휴지통 &amp; 빨래바구니</h2>
-        <p class="card-desc">바퀴가 달려 어디든 이동 편리한 2칸 빨래바구니 &amp; 대용량 슬림 휴지통.</p>
+        <h2 class="card-title">[오호이] 소트 2칸 대용량 이동식 빨래바구니 (신청완료)</h2>
+        <p class="card-desc">분리 세탁과 깔끔한 빨래 정리에 탁월한 2칸 대용량 이동식 바구니 (라미냥 제출완료).</p>
         
           <div class="opt-box">
             <div class="opt-title">
@@ -764,14 +1056,14 @@
               <span class="opt-status" style="font-weight:400;">(원하는 항목 탭)</span>
             </div>
             <div class="opt-chips">
-              <button type="button" class="opt-chip" data-opt="🧺 2칸 빨래바구니" onclick="selectOption('mom_miz_broom', this)">🧺 2칸 빨래바구니</button><button type="button" class="opt-chip" data-opt="🗑️ 슬림 이동식 휴지통" onclick="selectOption('mom_miz_broom', this)">🗑️ 슬림 이동식 휴지통</button>
+              <button type="button" class="opt-chip" data-opt="🧺 소트 2칸 이동식 빨래바구니" onclick="selectOption('mom_miz_broom', this)">🧺 소트 2칸 이동식 빨래바구니</button><button type="button" class="opt-chip" data-opt="🗑️ 브룸 미니카 휴지통" onclick="selectOption('mom_miz_broom', this)">🗑️ 브룸 미니카 휴지통</button>
             </div>
           </div>
       </div>
       <div>
         <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">체험단 모집중</span>
+          <span>진행 상태</span>
+          <span class="meta-quota">폼 제출완료 · 카페 댓글 권장</span>
         </div>
         <div class="card-footer">
           <a href="https://cafe.naver.com/miznett/5184046" class="btn-link">공고 바로가기 ↗</a>
@@ -782,18 +1074,130 @@
         </div>
       </div>
     </div>
-    <div class="card" id="card-mom_miz_vt" data-id="mom_miz_vt" data-cat="mom" data-search="[vt코스메틱] 롯데마트 리들샷 체험단 모공 케어 및 피부결 개선 화제의 vt 리들샷. 미즈넷 블로그 리들샷 100 리들샷 300">
+    <div class="card" id="card-mom_nongshim_pesto" data-id="mom_nongshim_pesto" data-cat="mom" data-due="later" data-search="[농심태경] 깔끔한 감칠맛 국산 깻잎페스토 100인 국산 깻잎으로 만든 향긋하고 깔끔한 만능 깻잎 페스토! 파스타·고기 딥소스 요리용. 맘스홀릭 카페1 + 블로그1 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-mom">맘스홀릭</span>
+            <span class="tag tag-channel">카페1 + 블로그1</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">📅 ~12/20 (일) 마감</span>
+        </div>
+        <h2 class="card-title">[농심태경] 깔끔한 감칠맛 국산 깻잎페스토 100인</h2>
+        <p class="card-desc">국산 깻잎으로 만든 향긋하고 깔끔한 만능 깻잎 페스토! 파스타·고기 딥소스 요리용.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>모집 규모</span>
+          <span class="meta-quota">100명 대규모 모집</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://cafe.naver.com/imsanbu/80740824" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('mom_nongshim_pesto')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('mom_nongshim_pesto')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-mom_pulmuone_meal" data-id="mom_pulmuone_meal" data-cat="mom" data-due="later" data-search="[풀무원] 디자인밀 211당케어식단 100인 풀무원의 당류·영양 균형 케어 211 건강 식단 밀키트/도시락 체험. 맘스홀릭 카페1 + 블로그1 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-mom">맘스홀릭</span>
+            <span class="tag tag-channel">카페1 + 블로그1</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">📅 ~12/20 (일) 마감</span>
+        </div>
+        <h2 class="card-title">[풀무원] 디자인밀 211당케어식단 100인</h2>
+        <p class="card-desc">풀무원의 당류·영양 균형 케어 211 건강 식단 밀키트/도시락 체험.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>모집 규모</span>
+          <span class="meta-quota">100명 대규모 모집</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://cafe.naver.com/imsanbu/80740878" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('mom_pulmuone_meal')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('mom_pulmuone_meal')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-mom_pureground_sun" data-id="mom_pureground_sun" data-cat="mom" data-due="later" data-search="[퓨어그라운드] 쌀겨 라이스 마일드 선크림 100인 자연 유래 쌀겨 성분의 순하고 촉촉한 저자극 무기자차 데일리 선크림. 맘스홀릭 카페1 + 블로그1 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-mom">맘스홀릭</span>
+            <span class="tag tag-channel">카페1 + 블로그1</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">📅 ~12/20 (일) 마감</span>
+        </div>
+        <h2 class="card-title">[퓨어그라운드] 쌀겨 라이스 마일드 선크림 100인</h2>
+        <p class="card-desc">자연 유래 쌀겨 성분의 순하고 촉촉한 저자극 무기자차 데일리 선크림.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>모집 규모</span>
+          <span class="meta-quota">100명 대규모 모집</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://cafe.naver.com/imsanbu/80740866" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('mom_pureground_sun')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('mom_pureground_sun')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-mom_evian_bluey" data-id="mom_evian_bluey" data-cat="mom" data-due="later" data-search="[에비앙] 블루이 소문내기 이벤트 30인 인기 애니메이션 블루이 캐릭터 콜라보 에비앙 미네랄 워터 패키지 증정. 맘스홀릭 소문내기 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-mom">맘스홀릭</span>
+            <span class="tag tag-channel">소문내기</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">📅 ~12/20 (일) 마감</span>
+        </div>
+        <h2 class="card-title">[에비앙] 블루이 소문내기 이벤트 30인</h2>
+        <p class="card-desc">인기 애니메이션 블루이 캐릭터 콜라보 에비앙 미네랄 워터 패키지 증정.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>추첨 규모</span>
+          <span class="meta-quota">30명 추첨 증정</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://cafe.naver.com/imsanbu/80740886" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('mom_evian_bluey')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('mom_evian_bluey')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-mom_vt_reedle" data-id="mom_vt_reedle" data-cat="mom" data-due="later" data-search="[VT코스메틱] 리들샷 100/300/700 앰플 30인 피부 흡수를 돕는 VT 독자 시카리들 테크놀로지 피부결 개선 앰플 본품 택1. 미즈넷 카페1 + 블로그1 ✨ 리들샷 100 ✨ 리들샷 300 ✨ 리들샷 700">
       <div>
         <div class="card-header">
           <div class="tags">
             <span class="tag tag-mom">미즈넷</span>
-            <span class="tag tag-channel">블로그</span>
+            <span class="tag tag-channel">카페1 + 블로그1</span>
             <span class="tag tag-opt" style="display:none;"></span>
           </div>
-          <span class="tag tag-deadline">~12/20 (일)</span>
+          <span class="tag tag-deadline">📅 ~12/20 (일) 마감</span>
         </div>
-        <h2 class="card-title">[VT코스메틱] 롯데마트 리들샷 체험단</h2>
-        <p class="card-desc">모공 케어 및 피부결 개선 화제의 VT 리들샷.</p>
+        <h2 class="card-title">[VT코스메틱] 리들샷 100/300/700 앰플 30인</h2>
+        <p class="card-desc">피부 흡수를 돕는 VT 독자 시카리들 테크놀로지 피부결 개선 앰플 본품 택1.</p>
         
           <div class="opt-box">
             <div class="opt-title">
@@ -801,325 +1205,36 @@
               <span class="opt-status" style="font-weight:400;">(원하는 항목 탭)</span>
             </div>
             <div class="opt-chips">
-              <button type="button" class="opt-chip" data-opt="리들샷 100" onclick="selectOption('mom_miz_vt', this)">리들샷 100</button><button type="button" class="opt-chip" data-opt="리들샷 300" onclick="selectOption('mom_miz_vt', this)">리들샷 300</button>
+              <button type="button" class="opt-chip" data-opt="✨ 리들샷 100" onclick="selectOption('mom_vt_reedle', this)">✨ 리들샷 100</button><button type="button" class="opt-chip" data-opt="✨ 리들샷 300" onclick="selectOption('mom_vt_reedle', this)">✨ 리들샷 300</button><button type="button" class="opt-chip" data-opt="✨ 리들샷 700" onclick="selectOption('mom_vt_reedle', this)">✨ 리들샷 700</button>
             </div>
           </div>
       </div>
       <div>
         <div class="card-meta">
           <span>모집 규모</span>
-          <span class="meta-quota">20명 모집</span>
+          <span class="meta-quota">30명 모집</span>
         </div>
         <div class="card-footer">
           <a href="https://cafe.naver.com/miznett/5186145" class="btn-link">공고 바로가기 ↗</a>
           <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('mom_miz_vt')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('mom_miz_vt')">완료체크</button>
+            <button type="button" class="btn-pick" onclick="togglePick('mom_vt_reedle')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('mom_vt_reedle')">완료체크</button>
           </div>
         </div>
       </div>
     </div>
-    <div class="card" id="card-mom_miz_madenia" data-id="mom_miz_madenia" data-cat="mom" data-search="[마더니아] 약산성 클렌징 샤워오일 200ml 건조한 겨울철 자극 없이 촉촉한 보습 클렌징 샤워오일. 미즈넷 블로그 ">
+    <div class="card" id="card-mom_vitanex_oil" data-id="mom_vitanex_oil" data-cat="mom" data-due="later" data-search="[비타넥스] 100% 국산 유기농 홍화씨오일 30인 국내산 유기농 홍화씨를 정성껏 냉압착해 담은 영양 가득 건강 오일 250ml. 미즈넷 카페1 + 블로그1 ">
       <div>
         <div class="card-header">
           <div class="tags">
             <span class="tag tag-mom">미즈넷</span>
-            <span class="tag tag-channel">블로그</span>
+            <span class="tag tag-channel">카페1 + 블로그1</span>
             <span class="tag tag-opt" style="display:none;"></span>
           </div>
-          <span class="tag tag-deadline">~12/19 (토)</span>
+          <span class="tag tag-deadline">📅 ~12/20 (일) 마감</span>
         </div>
-        <h2 class="card-title">[마더니아] 약산성 클렌징 샤워오일 200ml</h2>
-        <p class="card-desc">건조한 겨울철 자극 없이 촉촉한 보습 클렌징 샤워오일.</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">체험단 모집중</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://cafe.naver.com/miznett/5182765" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('mom_miz_madenia')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('mom_miz_madenia')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-mom_kjd_tall" data-id="mom_kjd_tall" data-cat="mom" data-search="[톨앤핏] 15만원 상당 성장 정밀검사 체험권 6세 지한이 성장판·체형·자세 정밀 검사 무료 체험 (부산 지역 오프라인). 금동맘 카페/블로그 ">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-mom">금동맘</span>
-            <span class="tag tag-channel">카페/블로그</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/15 (화)</span>
-        </div>
-        <h2 class="card-title">[톨앤핏] 15만원 상당 성장 정밀검사 체험권</h2>
-        <p class="card-desc">6세 지한이 성장판·체형·자세 정밀 검사 무료 체험 (부산 지역 오프라인).</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">한정 모집</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://cafe.naver.com/kjdrmom" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('mom_kjd_tall')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('mom_kjd_tall')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-rn_1579022" data-id="rn_1579022" data-cat="delivery" data-search="[멍냥마켓] 카르나4 캣 홀리스틱 프리미엄 사료 고양이 집사 추천! 합성 첨가물 없는 자연식 프리미엄 건사료. 리뷰노트 블로그 캣 치킨 캣 피쉬">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-review">리뷰노트</span>
-            <span class="tag tag-channel">블로그</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/14 (오늘)</span>
-        </div>
-        <h2 class="card-title">[멍냥마켓] 카르나4 캣 홀리스틱 프리미엄 사료</h2>
-        <p class="card-desc">고양이 집사 추천! 합성 첨가물 없는 자연식 프리미엄 건사료.</p>
-        
-          <div class="opt-box">
-            <div class="opt-title">
-              <span>✨ 종류/옵션 선택:</span>
-              <span class="opt-status" style="font-weight:400;">(원하는 항목 탭)</span>
-            </div>
-            <div class="opt-chips">
-              <button type="button" class="opt-chip" data-opt="캣 치킨" onclick="selectOption('rn_1579022', this)">캣 치킨</button><button type="button" class="opt-chip" data-opt="캣 피쉬" onclick="selectOption('rn_1579022', this)">캣 피쉬</button>
-            </div>
-          </div>
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">156/3 (경쟁)</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://www.reviewnote.co.kr/campaigns/1579022" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('rn_1579022')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('rn_1579022')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-rn_1585962" data-id="rn_1585962" data-cat="delivery" data-search="[신비면옥] 거대갈비탕 밀키트 3팩 푸짐한 소갈비가 통째로 들어간 진한 국물 갈비탕 밀키트 세트. 리뷰노트 블로그 ">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-review">리뷰노트</span>
-            <span class="tag tag-channel">블로그</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/14 (오늘)</span>
-        </div>
-        <h2 class="card-title">[신비면옥] 거대갈비탕 밀키트 3팩</h2>
-        <p class="card-desc">푸짐한 소갈비가 통째로 들어간 진한 국물 갈비탕 밀키트 세트.</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">모집 20명</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://www.reviewnote.co.kr/campaigns/1585962" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('rn_1585962')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('rn_1585962')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-rn_1577389" data-id="rn_1577389" data-cat="delivery" data-search="[대한주가] 카라무쵸 매콤 감자스틱 5봉 바삭하고 매콤달콤한 인기 스낵 카라무쵸 5봉 세트. 리뷰노트 블로그 ">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-review">리뷰노트</span>
-            <span class="tag tag-channel">블로그</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/14 (오늘)</span>
-        </div>
-        <h2 class="card-title">[대한주가] 카라무쵸 매콤 감자스틱 5봉</h2>
-        <p class="card-desc">바삭하고 매콤달콤한 인기 스낵 카라무쵸 5봉 세트.</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">모집 5명</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://www.reviewnote.co.kr/campaigns/1577389" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('rn_1577389')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('rn_1577389')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-rn_1579730" data-id="rn_1579730" data-cat="delivery" data-default-done="true" data-search="[엄마회사] 프리미엄 수제 돈까스소스 대용량 과일과 채소로 맛을 낸 감칠맛 가득 수제 돈가스 소스. 리뷰노트 블로그 ">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-review">리뷰노트</span>
-            <span class="tag tag-channel">블로그</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/14 (오늘)</span>
-        </div>
-        <h2 class="card-title">[엄마회사] 프리미엄 수제 돈까스소스 대용량</h2>
-        <p class="card-desc">과일과 채소로 맛을 낸 감칠맛 가득 수제 돈가스 소스.</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">모집 50명 (유리)</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://www.reviewnote.co.kr/campaigns/1579730" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('rn_1579730')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('rn_1579730')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-rn_1585786" data-id="rn_1585786" data-cat="visit" data-search="[아이덴 스터디카페] 명륜점 당일권 12시간 + 간식 명륜역 도보 13분. 조용하고 쾌적한 12시간 이용권 및 스낵바 무료. 리뷰노트 블로그 ">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-review">리뷰노트</span>
-            <span class="tag tag-channel">블로그</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/14 (오늘)</span>
-        </div>
-        <h2 class="card-title">[아이덴 스터디카페] 명륜점 당일권 12시간 + 간식</h2>
-        <p class="card-desc">명륜역 도보 13분. 조용하고 쾌적한 12시간 이용권 및 스낵바 무료.</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">4/10 (여유)</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://www.reviewnote.co.kr/campaigns/1585786" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('rn_1585786')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('rn_1585786')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-rn_1586034" data-id="rn_1586034" data-cat="visit" data-search="[아이덴 스터디카페] 온천장역점 당일권 12시간 + 간식 온천장역 도보 8분. 초역세권 프리미엄 좌석 12시간 자유이용. 리뷰노트 블로그 ">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-review">리뷰노트</span>
-            <span class="tag tag-channel">블로그</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/14 (오늘)</span>
-        </div>
-        <h2 class="card-title">[아이덴 스터디카페] 온천장역점 당일권 12시간 + 간식</h2>
-        <p class="card-desc">온천장역 도보 8분. 초역세권 프리미엄 좌석 12시간 자유이용.</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">5/10 (여유)</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://www.reviewnote.co.kr/campaigns/1586034" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('rn_1586034')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('rn_1586034')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-book_yeoyoo" data-id="book_yeoyoo" data-cat="book" data-default-done="true" data-search="[여유당] 『기울어졌어』 서평단 그림책 종이굿즈 신청완료 인스타그램 피드">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-insta">인스타그램</span>
-            <span class="tag tag-channel">인스타그램 피드</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/14 (오늘)</span>
-        </div>
-        <h2 class="card-title">[여유당] 『기울어졌어』 서평단 (신청완료)</h2>
-        <p class="card-desc">그림책 + 종이굿즈 증정. 12/12에 팔로우·좋아요·댓글 신청 완료.</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">10명 모집</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://www.instagram.com/p/DgyyfqgijgQ/" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('book_yeoyoo')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('book_yeoyoo')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-book_miseki" data-id="book_miseki" data-cat="book" data-default-done="true" data-search="[미세기] 『콘브레드와 포피 찍자왕전에 가다』 서평단 그림책 신청완료 인스타그램 피드">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-insta">인스타그램</span>
-            <span class="tag tag-channel">인스타그램 피드</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/15 (내일)</span>
-        </div>
-        <h2 class="card-title">[미세기] 『콘브레드와 포피 찍자왕전에 가다』 (신청완료)</h2>
-        <p class="card-desc">자전거 경주·우정 그림책. 12/12에 팔로우·좋아요·댓글 신청 완료.</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">5명 모집</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://www.instagram.com/p/DgttGSjuOaC/" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('book_miseki')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('book_miseki')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-book_yellowpig" data-id="book_yellowpig" data-cat="book" data-default-done="true" data-search="[노란돼지] 〈꿀단지〉 서포터즈 1기 신청완료 인스타그램">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-insta">인스타그램</span>
-            <span class="tag tag-channel">인스타그램 · 블로그</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/15 (내일)</span>
-        </div>
-        <h2 class="card-title">[노란돼지] 〈꿀단지〉 서포터즈 1기 (신청완료)</h2>
-        <p class="card-desc">매달 1~2권 연령 맞춤 도서 + 웰컴키트(2027.1~3월 활동). 12/12 신청 완료.</p>
+        <h2 class="card-title">[비타넥스] 100% 국산 유기농 홍화씨오일 30인</h2>
+        <p class="card-desc">국내산 유기농 홍화씨를 정성껏 냉압착해 담은 영양 가득 건강 오일 250ml.</p>
         
       </div>
       <div>
@@ -1128,54 +1243,26 @@
           <span class="meta-quota">30명 모집</span>
         </div>
         <div class="card-footer">
-          <a href="https://www.instagram.com/p/Dgq5H8jE9Z2/" class="btn-link">공고 바로가기 ↗</a>
+          <a href="https://cafe.naver.com/miznett/5178057" class="btn-link">공고 바로가기 ↗</a>
           <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('book_yellowpig')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('book_yellowpig')">완료체크</button>
+            <button type="button" class="btn-pick" onclick="togglePick('mom_vitanex_oil')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('mom_vitanex_oil')">완료체크</button>
           </div>
         </div>
       </div>
     </div>
-    <div class="card" id="card-book_chamssam" data-id="book_chamssam" data-cat="book" data-search="[참쌤스쿨] 『나는 나랑 친해지는 중이야』 서평단 카피바라 감정 그림책 구글폼">
+    <div class="card" id="card-book_gitan_bag" data-id="book_gitan_bag" data-cat="book" data-due="today" data-search="[기탄] 《착! 붙는 자석 가방》 신간 2종 체험단 6세 지한이 놀이 학습 추천! 바다 동물 / 우주 탐험 자석 놀이북 (총 20명). @gitan_official_ 팔로우+댓글 응모. 기탄출판 인스타 + 온라인서점 🐋 바다 동물 🚀 우주 탐험">
       <div>
         <div class="card-header">
           <div class="tags">
-            <span class="tag tag-insta">참고 · 구글폼</span>
-            <span class="tag tag-channel">피드/블로그</span>
+            <span class="tag tag-insta">기탄출판</span>
+            <span class="tag tag-channel">인스타 + 온라인서점</span>
             <span class="tag tag-opt" style="display:none;"></span>
           </div>
-          <span class="tag tag-deadline">~12/15 (내일)</span>
+          <span class="tag tag-deadline">⏰ 오늘 마감 (12/15 23:59)</span>
         </div>
-        <h2 class="card-title">[참쌤스쿨] 『나는 나랑 친해지는 중이야』 서평단</h2>
-        <p class="card-desc">카피바라 친구들과 16가지 감정을 배우는 그림책 (인스타 밖 구글폼 신청).</p>
-        
-      </div>
-      <div>
-        <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">15명 모집</span>
-        </div>
-        <div class="card-footer">
-          <a href="https://chamssaem.com/516985" class="btn-link">공고 바로가기 ↗</a>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-pick" onclick="togglePick('book_chamssam')">⭐ 신청할래</button>
-            <button type="button" class="btn-done" onclick="toggleDone('book_chamssam')">완료체크</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="card-book_littlelight" data-id="book_littlelight" data-cat="book" data-search="[리틀라이트] 영어 그림책 서평단 Dammo Remembers Eye Kingdom 네이버 블로그">
-      <div>
-        <div class="card-header">
-          <div class="tags">
-            <span class="tag tag-insta">참고 · PubStation</span>
-            <span class="tag tag-channel">네이버 블로그</span>
-            <span class="tag tag-opt" style="display:none;"></span>
-          </div>
-          <span class="tag tag-deadline">~12/20 (일)</span>
-        </div>
-        <h2 class="card-title">[리틀라이트] 영어 그림책 『Dammo Remembers』</h2>
-        <p class="card-desc">보스턴 이주·애착 담요 이야기. 책·배송비 무료(네이버 블로그 서평).</p>
+        <h2 class="card-title">[기탄] 《착! 붙는 자석 가방》 신간 2종 체험단</h2>
+        <p class="card-desc">6세 지한이 놀이 학습 추천! 바다 동물 / 우주 탐험 자석 놀이북 (총 20명). @gitan_official_ 팔로우+댓글 응모.</p>
         
           <div class="opt-box">
             <div class="opt-title">
@@ -1183,14 +1270,70 @@
               <span class="opt-status" style="font-weight:400;">(원하는 항목 탭)</span>
             </div>
             <div class="opt-chips">
-              <button type="button" class="opt-chip" data-opt="Dammo Remembers" onclick="selectOption('book_littlelight', this)">Dammo Remembers</button><button type="button" class="opt-chip" data-opt="Eye Kingdom (7~10세)" onclick="selectOption('book_littlelight', this)">Eye Kingdom (7~10세)</button>
+              <button type="button" class="opt-chip" data-opt="🐋 바다 동물" onclick="selectOption('book_gitan_bag', this)">🐋 바다 동물</button><button type="button" class="opt-chip" data-opt="🚀 우주 탐험" onclick="selectOption('book_gitan_bag', this)">🚀 우주 탐험</button>
             </div>
           </div>
       </div>
       <div>
         <div class="card-meta">
           <span>모집 규모</span>
-          <span class="meta-quota">각 10명 모집</span>
+          <span class="meta-quota">도서별 10명 · 총 20명 (오늘 마감)</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://umbba-radar.com/post/28cf22e0-5777-4c1c-b156-dcd27e66d751" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('book_gitan_bag')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('book_gitan_bag')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-book_bear_mine" data-id="book_bear_mine" data-cat="book" data-due="later" data-search="[책읽는곰] 《내 거? 네 거? 우리 거!》 서평단 3~5세(6세 추천) 배려와 나눔을 배우는 인기 유아 그림책. 12/15 오늘 출간 신간! 책읽는곰 인스타그램 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-insta">책읽는곰</span>
+            <span class="tag tag-channel">인스타그램</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">📅 ~12/18 마감</span>
+        </div>
+        <h2 class="card-title">[책읽는곰] 《내 거? 네 거? 우리 거!》 서평단</h2>
+        <p class="card-desc">3~5세(6세 추천) 배려와 나눔을 배우는 인기 유아 그림책. 12/15 오늘 출간 신간!</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>제공 내역</span>
+          <span class="meta-quota">그림책 신간 본품 제공</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://teapawt.org/bearboook" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('book_bear_mine')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('book_bear_mine')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-book_littlelight" data-id="book_littlelight" data-cat="book" data-due="later" data-search="[리틀라이트] 영어 그림책 2종 서평단 원어민 발음 음원과 유쾌한 그림이 담긴 유아·아동용 영어 그림책 2종. 리틀라이트 네이버 블로그 ">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-insta">리틀라이트</span>
+            <span class="tag tag-channel">네이버 블로그</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">📅 ~12/20 (일) 마감</span>
+        </div>
+        <h2 class="card-title">[리틀라이트] 영어 그림책 2종 서평단</h2>
+        <p class="card-desc">원어민 발음 음원과 유쾌한 그림이 담긴 유아·아동용 영어 그림책 2종.</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>접수 채널</span>
+          <span class="meta-quota">펍스테이션 접수</span>
         </div>
         <div class="card-footer">
           <a href="https://pubstation.co.kr/campaigns/5e6a0b49-3e7e-4c9a-b02b-b001ee8d0e95" class="btn-link">공고 바로가기 ↗</a>
@@ -1201,24 +1344,80 @@
         </div>
       </div>
     </div>
-    <div class="card" id="card-book_acorn" data-id="book_acorn" data-cat="book" data-default-done="true" data-search="[키큰도토리] 『친구가 맞을까?』 서평단 신청완료 인스타그램">
+    <div class="card" id="card-book_miseki" data-id="book_miseki" data-cat="book" data-due="today" data-search="[미세기] 《우당탕탕 산타 소동》 (신청완료) 6세 지한이 겨울 시즌 맞춤 그림책! (12/12 신청완료, 오늘 12/15 발표 대기) 미세기 인스타그램 피드 " data-default-done="true">
       <div>
         <div class="card-header">
           <div class="tags">
-            <span class="tag tag-insta">인스타그램</span>
-            <span class="tag tag-channel">인스타그램 · 블로그</span>
+            <span class="tag tag-insta">미세기</span>
+            <span class="tag tag-channel">인스타그램 피드</span>
             <span class="tag tag-opt" style="display:none;"></span>
           </div>
-          <span class="tag tag-deadline">~12/20 (일)</span>
+          <span class="tag tag-deadline">🎉 오늘 발표 (12/15)</span>
         </div>
-        <h2 class="card-title">[키큰도토리] 『친구가 맞을까?』 서평단 (신청완료)</h2>
-        <p class="card-desc">2026 마지막 신간 그림책. 12/12에 팔로우·구글폼 제출 완료.</p>
+        <h2 class="card-title">[미세기] 《우당탕탕 산타 소동》 (신청완료)</h2>
+        <p class="card-desc">6세 지한이 겨울 시즌 맞춤 그림책! (12/12 신청완료, 오늘 12/15 발표 대기)</p>
         
       </div>
       <div>
         <div class="card-meta">
-          <span>모집 규모</span>
-          <span class="meta-quota">10명 모집</span>
+          <span>진행 상태</span>
+          <span class="meta-quota">신청완료 · 15명 발표 대기</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.instagram.com/p/DgttGSjuOaC/" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('book_miseki')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('book_miseki')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-book_yellowpig" data-id="book_yellowpig" data-cat="book" data-due="today" data-search="[노란돼지] 《반달곰의 숲》 (신청완료) 자연과 동물을 사랑하는 따뜻한 환경 그림책. (12/12 신청완료, 오늘 12/15 발표 대기) 노란돼지 인스타그램 피드 " data-default-done="true">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-insta">노란돼지</span>
+            <span class="tag tag-channel">인스타그램 피드</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">🎉 오늘 발표 (12/15)</span>
+        </div>
+        <h2 class="card-title">[노란돼지] 《반달곰의 숲》 (신청완료)</h2>
+        <p class="card-desc">자연과 동물을 사랑하는 따뜻한 환경 그림책. (12/12 신청완료, 오늘 12/15 발표 대기)</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>진행 상태</span>
+          <span class="meta-quota">신청완료 · 10명 발표 대기</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://www.instagram.com/p/Dgq5H8jE9Z2/" class="btn-link">공고 바로가기 ↗</a>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-pick" onclick="togglePick('book_yellowpig')">⭐ 신청할래</button>
+            <button type="button" class="btn-done" onclick="toggleDone('book_yellowpig')">완료체크</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-book_acorn" data-id="book_acorn" data-cat="book" data-due="later" data-search="[키큰도토리] 《마법의 붓》 (신청완료) 상상력을 자극하는 판타지 동화 그림책. (12/12 신청완료, 발표 12/21) 키큰도토리 인스타그램 피드 " data-default-done="true">
+      <div>
+        <div class="card-header">
+          <div class="tags">
+            <span class="tag tag-insta">키큰도토리</span>
+            <span class="tag tag-channel">인스타그램 피드</span>
+            <span class="tag tag-opt" style="display:none;"></span>
+          </div>
+          <span class="tag tag-deadline">📅 ~12/20 (일) 마감</span>
+        </div>
+        <h2 class="card-title">[키큰도토리] 《마법의 붓》 (신청완료)</h2>
+        <p class="card-desc">상상력을 자극하는 판타지 동화 그림책. (12/12 신청완료, 발표 12/21)</p>
+        
+      </div>
+      <div>
+        <div class="card-meta">
+          <span>진행 상태</span>
+          <span class="meta-quota">신청완료 · 발표 12/21</span>
         </div>
         <div class="card-footer">
           <a href="https://www.instagram.com/p/DgwLuqbsmPl/" class="btn-link">공고 바로가기 ↗</a>
@@ -1230,30 +1429,36 @@
       </div>
     </div>
   </div>
-  <div class="empty-box" id="emptyBox" style="display:none;">
-    <span>🔍</span>
-    조건에 맞는 체험단이 없어요.
+
+  <div class="empty-box" id="emptyBox">
+    조건에 맞는 체험단 공고가 없습니다. 다른 탭이나 검색어를 확인해 보세요!
   </div>
 </div>
 
 <script>
 let currentCategory = "all";
+let currentDateFilter = "all";
 let filterPicked = false;
 let filterHideDone = false;
 let searchQuery = "";
 
 function syncStates() {
+  const cards = document.querySelectorAll(".card");
   let pickedCount = 0;
   let visibleCount = 0;
-  const cards = document.querySelectorAll(".card");
 
   cards.forEach(card => {
     const id = card.dataset.id;
     const cat = card.dataset.cat;
-    const search = card.dataset.search || "";
+    const due = card.dataset.due;
+    const search = (card.dataset.search || "").toLowerCase();
+    const defaultDone = card.dataset.defaultDone === "true";
 
     const isPicked = localStorage.getItem("campaign_pick_" + id) === "true";
-    const isDone = localStorage.getItem("campaign_done_" + id) === "true" || (localStorage.getItem("campaign_done_" + id) === null && card.dataset.defaultDone === "true");
+    let isDone = localStorage.getItem("campaign_done_" + id) === "true";
+    if (defaultDone && localStorage.getItem("campaign_done_" + id) === null) {
+      isDone = true;
+    }
     const selectedOpt = localStorage.getItem("campaign_opt_" + id);
 
     if (isPicked) pickedCount++;
@@ -1264,7 +1469,7 @@ function syncStates() {
     const pickBtn = card.querySelector(".btn-pick");
     if (pickBtn) {
       pickBtn.classList.toggle("active", isPicked);
-      pickBtn.textContent = isPicked ? "⭐ 찜취소" : "⭐ 신청할래";
+      pickBtn.textContent = isPicked ? "⭐ 찜 취소" : "⭐ 신청할래";
     }
 
     const doneBtn = card.querySelector(".btn-done");
@@ -1302,6 +1507,7 @@ function syncStates() {
 
     let show = true;
     if (currentCategory !== "all" && cat !== currentCategory) show = false;
+    if (currentDateFilter !== "all" && due !== currentDateFilter) show = false;
     if (filterPicked && !isPicked) show = false;
     if (filterHideDone && isDone) show = false;
     if (searchQuery && !search.includes(searchQuery) && !(selectedOpt || "").toLowerCase().includes(searchQuery)) show = false;
@@ -1318,6 +1524,14 @@ function setCategory(cat) {
   currentCategory = cat;
   document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
   const target = document.getElementById("tab-" + cat);
+  if (target) target.classList.add("active");
+  syncStates();
+}
+
+function setDateFilter(due) {
+  currentDateFilter = due;
+  document.querySelectorAll(".filter-row .chip").forEach(chip => chip.classList.remove("active"));
+  const target = document.getElementById("chip-due-" + due);
   if (target) target.classList.add("active");
   syncStates();
 }
@@ -1360,8 +1574,8 @@ function togglePick(id) {
 
 function toggleDone(id) {
   const key = "campaign_done_" + id;
-  if (localStorage.getItem(key) === "true") localStorage.removeItem(key);
-  else localStorage.setItem(key, "true");
+  const isDone = localStorage.getItem(key) === "true";
+  localStorage.setItem(key, isDone ? "false" : "true");
   syncStates();
 }
 
