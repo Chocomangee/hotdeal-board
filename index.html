@@ -434,7 +434,7 @@
         <div class="brand-badge">🛒</div>
         <div>
           <h1>오늘의 핫딜 보드</h1>
-          <p class="hero-sub">최근 업데이트: 2026-12-17 16:00 · 뽐뿌·펨코 선별</p>
+          <p class="hero-sub">최근 업데이트: 2026-12-17 19:00 · 뽐뿌·펨코 선별</p>
         </div>
       </div>
     </div>
@@ -490,6 +490,227 @@
 
 <script>
 const DEALS = [
+  // 2026-12-17 19:00
+  {
+    id: "2026121719-duck",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "톡딜",
+    cat: "meat",
+    title: "춘천직송 국내산 양념 오리주물럭 500g × 4팩 (총 2kg)",
+    price: "24,900원",
+    ship: "무료배송",
+    note: "팩당 6,225원 · 양파·부추 넣고 볶고 남은 양념에 밥 볶아 먹기 좋다는 반응, 뽐뿌 조회 8,384로 이번 회차 최다 관심",
+    url: "https://store.kakao.com/doyeonfnb/products/815568456"
+  },
+  {
+    id: "2026121719-hanwoo",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "네이버",
+    cat: "meat",
+    title: "순우리 1++등급 무항생제 등심 200g + 200g (총 400g)",
+    price: "39,670원",
+    ship: "무료배송",
+    note: "100g당 약 9,918원 · '잡내 없고 부드럽다, 무항생제 1++에 가격 괜찮다'는 구매도움 댓글 · 뽐뿌 조회 3,431",
+    url: "https://brand.naver.com/soonwoori/products/13679692454"
+  },
+  {
+    id: "2026121719-gukbap",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "지마켓",
+    cat: "meal",
+    title: "옥구촌 한돈 돼지국밥 600g × 5팩 (총 3kg)",
+    price: "15,190원",
+    ship: "무료배송",
+    note: "팩당 3,038원 · 국내산 돼지고기와 국산 한우사골 사용, 다대기 옵션 따로 있음 · 뽐뿌 조회 1,194, 가성비 좋다는 구매도움 댓글",
+    url: "https://m.gmarket.co.kr/vi/product/4716099533"
+  },
+  {
+    id: "2026121719-sungeo",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "지마켓",
+    cat: "meat",
+    title: "자연산 숭어회 필렛 250g (소스 구성 포함)",
+    price: "12,990원",
+    ship: "무료배송",
+    note: "2개 이상 구매 시 개당 1,000원 추가할인 · 밀치회와 같은 생선이라 술안주로 괜찮다는 구매도움 댓글 · 뽐뿌 조회 850",
+    url: "https://m.gmarket.co.kr/vi/product/4901181109"
+  },
+  {
+    id: "2026121719-mackerel",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "G마켓",
+    cat: "meat",
+    title: "국내산 왕고갈비 고등어 5미 손질 후 1.5kg 내외",
+    price: "17,920원",
+    ship: "무료배송",
+    note: "마리당 3,584원 · 길이 30cm 내외 큰 고등어, 반으로 펼쳐 손질돼 있어 그대로 굽거나 고갈비 양념해 먹으면 됨 · 뽐뿌 조회 412",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4932206259"
+  },
+  {
+    id: "2026121719-porkbite",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "지마켓",
+    cat: "meat",
+    title: "한입삼겹살 500g × 2팩 (총 1kg)",
+    price: "11,930원",
+    ship: "무료배송",
+    note: "100g당 약 1,193원 · 한입 크기로 썰려 나와 구워 먹기 편함 · 뽐뿌 조회 495",
+    url: "https://m.gmarket.co.kr/vi/product/4936293346"
+  },
+  {
+    id: "2026121719-jokbal",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "네이버",
+    cat: "meat",
+    title: "국내산 왕족발 앞다리+뒷다리 2.5kg",
+    price: "19,900원",
+    ship: "3,000원(2세트 이상 무료)",
+    note: "배송비 포함 100g당 약 916원 · 뼈 분리 완료 · 국내산 앞·뒷다리 합쳐 2.5kg라 모임 반찬으로 좋다는 반응 · 뽐뿌 조회 635",
+    url: "https://smartstore.naver.com/luckypig777/products/13749646597"
+  },
+  {
+    id: "2026121719-chickenbreast",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "지마켓",
+    cat: "meat",
+    title: "스팀 통 닭가슴살 100g 6종 중 2종 선택 (12팩 + 12팩, 총 24팩)",
+    price: "28,400원",
+    ship: "무료배송",
+    note: "팩당 약 1,180원 · 전자레인지로 데우기만 하면 됨 · 펨코 추천 5·댓글 9, 뽐뿌 조회 390",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4845742598"
+  },
+  {
+    id: "2026121719-tangerine",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "우체국쇼핑",
+    cat: "fruit",
+    title: "국내산 제주 타이벡 감귤 5kg 중과(L)",
+    price: "11,120원",
+    ship: "무료배송",
+    note: "쿠폰 적용가(표기 13,900원) · kg당 약 2,224원 · 12브릭스 이상 당도선별, 타이벡 밀봉 과일이라 달다는 반응 · 뽐뿌 조회 430",
+    url: "https://mall.epost.go.kr/fo/goods/goodsDetailView.do?goodsCd=EA2009831&pavlnDivCd=02"
+  },
+  {
+    id: "2026121719-karaage",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "롯데온",
+    cat: "meal",
+    title: "아워홈 치킨 가라아게 2종 각 1kg 총 3개 골라담기",
+    price: "18,900원",
+    ship: "무료배송",
+    note: "뉴골든·고추바삭 중 골라 담기, kg당 6,300원 · 12/3 같은 딜 19,900원보다 1,000원 저렴 · 펨코 추천 7·댓글 12로 '맛도 가격도 좋다' 반응",
+    url: "https://www.lotteon.com/p/product/LO2631316192"
+  },
+  {
+    id: "2026121719-xomandu",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "롯데온",
+    cat: "meal",
+    title: "오뚜기 XO만두 교자·교자김치·새우홍게살 총 8봉",
+    price: "25,800원",
+    ship: "무료배송",
+    note: "봉당 3,225원 · '새우교자 GOAT'라며 옵션 확인하고 담으라는 반응 · 펨코 18:52 신규",
+    url: "https://www.lotteon.com/p/product/spd/LO2833980773"
+  },
+  {
+    id: "2026121719-nagasaki",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "쿠팡",
+    cat: "meal",
+    title: "삼양 나가사끼 짬뽕 115g × 20개 (5개 × 4팩)",
+    price: "12,900원",
+    ship: "무료배송",
+    note: "개당 645원 · 숙주·오징어 넣어 끓이라는 추천, '하얀 국물 라면 중 제일 자주 생각난다' 반응 · 펨코 추천 6·댓글 10",
+    url: "https://link.coupang.com/a/jyldbnXRTg"
+  },
+  {
+    id: "2026121719-fishcake",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "네이버",
+    cat: "meal",
+    title: "부산 꼬치어묵 32g × 10개입 × 3세트 (총 30꼬치)",
+    price: "8,900원",
+    ship: "네이버멤버십 무료배송",
+    note: "꼬치당 297원 · 연육 75%에 맑은장국 소스까지 포함된 구성 · 뽐뿌 조회 638",
+    url: "https://m.smartstore.naver.com/themodesty/products/13937109056"
+  },
+  {
+    id: "2026121719-algontang",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "톡딜",
+    cat: "meal",
+    title: "해물 수제알곤탕 360g",
+    price: "8,910원",
+    ship: "무료배송",
+    note: "톡친구·장바구니 쿠폰 적용가 · 2팩 이상 구매 시 2,000원 추가할인 · 김치를 꾸준히 시켜 먹는 집이라고 소개한 뽐뿌 조회 468",
+    url: "https://store.kakao.com/migakmall/products/824854427"
+  },
+  {
+    id: "2026121719-tuna",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "동원몰",
+    cat: "meal",
+    title: "동원 고추참치 85g 26캔 또는 150g 15캔 + 적립 2,600원",
+    price: "28,600원",
+    ship: "무료배송",
+    note: "85g 캔당 1,000원(150g 선택 시 1,733원) · 적립 2,600원에 구매인증하면 1,000원 더 · 펨코 19:04 신규",
+    url: "https://www.dongwonmall.com/display/plan.do?seq=00000106471"
+  },
+  {
+    id: "2026121719-panpizza",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "롯데온",
+    cat: "meal",
+    title: "신세계푸드 올바르고 반듯한 팬피자 4판",
+    price: "15,880원",
+    ship: "무료배송",
+    note: "판당 3,970원 · 쿠폰 + 결제할인 7% 적용가, 4가지 맛 옵션에 추가금 없음 · 간식으로 쟁여두기 좋다는 반응, 뽐뿌 조회 733",
+    url: "https://www.lotteon.com/p/product/LO2662530307"
+  },
+  {
+    id: "2026121719-curry",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "네이버",
+    cat: "meal",
+    title: "사평 저수분 카레·짜장 베스트 구성 3종 각 1팩",
+    price: "11,920원",
+    ship: "무료배송",
+    note: "저수분 방식이라 맛이 진하고 할인을 잘 안 하는 브랜드라는 반응, 데워서 밥에 얹으면 한 끼 · 뽐뿌 조회 1,110",
+    url: "https://brand.naver.com/sapyung/products/11235071456"
+  },
+  {
+    id: "2026121719-doenjang",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "롯데온",
+    cat: "meal",
+    title: "온세일 된장 짜글이 200g × 3팩",
+    price: "11,190원",
+    ship: "무료배송",
+    note: "팩당 3,730원 · 건더기가 많아 매운고추만 넣고 끓여도 입맛 없을 때 좋다는 구매도움 댓글 · 뽐뿌 조회 511",
+    url: "https://www.lotteon.com/p/product/LO2517474191"
+  },
+  {
+    id: "2026121719-tissue",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "홈앤쇼핑",
+    cat: "living",
+    title: "코디 각티슈 내추럴 겨울 에디션 230매 × 12팩",
+    price: "18,400원",
+    ship: "무료배송",
+    note: "팩당 약 1,533원 · 겨울 케이스 디자인이라 사무실·거실에 두기 좋다는 반응 · 뽐뿌 조회 394",
+    url: "https://www.hnsmall.com/display/goods.do?goods_code=21907791"
+  },
+  {
+    id: "2026121719-burgersauce",
+    slot: "12월 17일 (목) 오후 7시",
+    mall: "쿠팡",
+    cat: "living",
+    title: "하인즈 버거소스 418g",
+    price: "4,110원",
+    ship: "와우회원 무료배송",
+    note: "너겟·감자튀김에 찍어 먹기 좋다는 반응, 펨코 댓글 36개로 이 시간 소스류 중 반응 활발",
+    url: "https://link.coupang.com/a/jyieqJGJIi"
+  },
   // 2026-12-17 16:00
   {
     id: "2026121716-crab",
