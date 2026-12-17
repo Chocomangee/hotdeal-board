@@ -434,7 +434,7 @@
         <div class="brand-badge">🛒</div>
         <div>
           <h1>오늘의 핫딜 보드</h1>
-          <p class="hero-sub">최근 업데이트: 2026-12-17 10:00 · 뽐뿌·펨코 선별</p>
+          <p class="hero-sub">최근 업데이트: 2026-12-17 13:00 · 뽐뿌·펨코 선별</p>
         </div>
       </div>
     </div>
@@ -490,6 +490,227 @@
 
 <script>
 const DEALS = [
+  // 2026-12-17 13:00
+  {
+    id: "2026121713-hanwoo",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "네이버멤버십",
+    cat: "meat",
+    title: "한우 1등급 등심 600g",
+    price: "34,910원",
+    ship: "무료배송",
+    note: "포인트 체감 가성비 좋다는 평 · 살치·새우 부위도 저렴 · 별도 쿠폰링크 있음 · 펨코 추천 10·댓글 28로 이 시간 고기 딜 중 반응 활발",
+    url: "https://brand.naver.com/hanwoomom/products/10556152068"
+  },
+  {
+    id: "2026121713-oyster",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "지마켓",
+    cat: "meat",
+    title: "산지직송 국내산 통영 생굴 3kg (1kg × 3팩)",
+    price: "21,810원",
+    ship: "무료배송",
+    note: "삼성·농협·롯데카드 결제 시 kg당 7,270원 · 펨코 추천 5·댓글 27, 뽐뿌 조회 327 · 뽐뿌 댓글 '노로 조심, 웬만하면 익혀 드세요'",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4941005581"
+  },
+  {
+    id: "2026121713-chickenthigh",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "지마켓",
+    cat: "meat",
+    title: "국내산 당일손질 냉장 닭다리살 2kg",
+    price: "17,550원",
+    ship: "무료배송",
+    note: "쿠폰 적용 시 1kg당 8천원대 · 시크릿 쿠폰 있으면 더 저렴하고 발송일 선택 가능 · 뽐뿌 조회 662",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4821438894"
+  },
+  {
+    id: "2026121713-deunggalbi",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "지마켓",
+    cat: "meat",
+    title: "국내산 찜·구이용 등갈비 2kg (1kg × 2개)",
+    price: "22,700원",
+    ship: "무료배송",
+    note: "1kg씩 2개 포장 · 바베큐·찜·구이용으로 좋고 100g당 1,135원 · 뽐뿌 조회 931로 이 시간 고기 딜 상위 관심",
+    url: "https://link.gmarket.co.kr/zVxSQq6aek"
+  },
+  {
+    id: "2026121713-porkbelly",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "지마켓",
+    cat: "meat",
+    title: "구이용 삼겹살 2kg",
+    price: "16,900원",
+    ship: "무료배송",
+    note: "100g당 845원 · 뽐뿌 도움 댓글에 '프랑스산 냉동'이라고 표기돼 있어 원산지 확인 후 구매 · 뽐뿌 조회 573",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4932304850"
+  },
+  {
+    id: "2026121713-ognakji",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "G마켓",
+    cat: "meat",
+    title: "활낙지 국내산 500g 5미",
+    price: "17,790원",
+    ship: "무료배송",
+    note: "낙지탕탕이·육회용으로 검색하다 담았다는 반응 · 활 상태 그대로 오길 바란다는 후기 · 뽐뿌 조회 1,132로 이 시간 수산 쪽 최다 관심",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4936470621"
+  },
+  {
+    id: "2026121713-dakgalbi",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "지마켓",
+    cat: "meal",
+    title: "춘천양념 닭갈비 600g × 3팩 (총 1.8kg)",
+    price: "14,880원",
+    ship: "무료배송",
+    note: "팩당 4,960원 · 닭다리살 100% · 캠핑·안주로 챙기기 좋다는 뽐뿌 도움 댓글, 조회 748",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4839601827"
+  },
+  {
+    id: "2026121713-onion",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "우체국쇼핑",
+    cat: "fruit",
+    title: "26년산 국내산 양파 중대사이즈 5kg",
+    price: "6,600원",
+    ship: "무료배송",
+    note: "kg당 1,320원 · 단단하고 아삭한 26년 양파, 후기 좋다는 반응 · 펨코 추천 20·댓글 19로 이 시간 채소 딜 최고 반응",
+    url: "https://mall.epost.go.kr/fo/goods/goodsDetailView.do?goodsCd=EA1065446&pavlnDivCd=02&goodsDispTypeCd=03&goodsDispTypeDtlCd=10025462&ctgryCd=101204305"
+  },
+  {
+    id: "2026121713-apple10kg",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "지마켓",
+    cat: "fruit",
+    title: "당도 경북 부사 사과 10kg 1박스 (중대과 랜덤 18~40과)",
+    price: "16,140원",
+    ship: "무료배송",
+    note: "삼성·농협·롯데 스마일페이 결제가 · 중과/혼합/대과 랜덤 발송이라 크기 복불복, 댓글에 실측 9kg이라는 지적도 있음 · 펨코 추천 3·댓글 6",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4339452103"
+  },
+  {
+    id: "2026121713-mu",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "지마켓",
+    cat: "fruit",
+    title: "국내산 아삭한 월동무 가정용 10kg 혼합과",
+    price: "7,060원",
+    ship: "무료배송",
+    note: "10kg에 7천원대 · 발송일 지정 가능 · 김장·동치미·국용으로 부담 없는 양 · 펨코 추천 2·댓글 3",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4322463925"
+  },
+  {
+    id: "2026121713-doenjang",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "지마켓",
+    cat: "meal",
+    title: "시골집 고깃집 된장찌개 450g × 5팩",
+    price: "13,890원",
+    ship: "무료배송",
+    note: "팩당 2,778원 · 두부·소고기 넣고 끓이면 괜찮다는 평, 고기 먹을 때 함께 끓여 먹기 좋음 · 펨코 추천 6·댓글 13",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4239309604"
+  },
+  {
+    id: "2026121713-kimchi",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "동원몰",
+    cat: "meal",
+    title: "마음채 국내산 포기김치 3kg + 깍두기 800g 증정",
+    price: "11,900원",
+    ship: "무료배송",
+    note: "전 재료 국산 · 깍두기까지 증정 · 회원가입 적립금 1,000원 쓰면 10,900원 · 펨코 추천 5·댓글 5",
+    url: "https://www.dongwonmall.com/product/detail.do?productId=003706612"
+  },
+  {
+    id: "2026121713-ondergo",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "롯데온",
+    cat: "meal",
+    title: "[아워홈] 간편도시락 온더고 한식·양식 10팩 세트",
+    price: "34,900원",
+    ship: "무료배송",
+    note: "팩당 3,490원 · 비상식량으로 싸고 좋다는 평, 파김치까지 증정 · 펨코 추천 10·댓글 10",
+    url: "https://www.lotteon.com/product/LO2719401972"
+  },
+  {
+    id: "2026121713-najugomtang",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "G마켓",
+    cat: "meal",
+    title: "전통수제 가마솥 맑은 나주곰탕 600g × 4팩",
+    price: "18,600원",
+    ship: "무료배송",
+    note: "팩당 4,600원 · 고기 많이 들었고 떡국떡 넣어 끓이면 맛있다는 후기 · 뽐뿌 조회 434",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4928109864"
+  },
+  {
+    id: "2026121713-bibigomandu",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "네이버",
+    cat: "meal",
+    title: "비비고 만두세트 10봉 (왕교자3·김치왕교자3·청양고기2·진한김치2)",
+    price: "27,900원",
+    ship: "무료배송",
+    note: "봉당 2,790원 · CJ제일제당 공식몰 · 먹고 싶은 것만 골라 담기는 안 됨 · 뽐뿌 조회 1,519로 이 시간대 최다 관심",
+    url: "https://brand.naver.com/cheiljedang/products/7999622600"
+  },
+  {
+    id: "2026121713-pringles",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "지마켓",
+    cat: "fruit",
+    title: "프링글스 2+2+2 총 6개 골라담기",
+    price: "9,970원",
+    ship: "무료배송",
+    note: "통당 1,660원 · 2개씩 맛을 골라 담을 수 있음 · 펨코 추천 7",
+    url: "https://item.gmarket.co.kr/Item?goodscode=3243850903"
+  },
+  {
+    id: "2026121713-greekyogurt",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "쿠팡",
+    cat: "fruit",
+    title: "매일바이오 무가당 저지방 그릭요거트 400g × 2개",
+    price: "6,000원",
+    ship: "로켓프레시 무료(1.5만원 이상)",
+    note: "개당 3,000원꼴 · 로켓프레시 15,000원 이상 담아야 함 · 12:56에 올라온 신규 딜",
+    url: "https://link.coupang.com/a/jxXZcLOVYy"
+  },
+  {
+    id: "2026121713-tissue",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "지마켓",
+    cat: "living",
+    title: "모나리자 소프트리 순수 3겹 화장지 30m × 30롤 × 2팩 (60롤)",
+    price: "21,900원",
+    ship: "무료배송",
+    note: "타임딜 22,900원 + 네이버페이 1,000원 혜택 시 체감 21,900원(팩당 10,950원) · 국내생산 천연펄프 3겹 · 뽐뿌 조회 484",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4147348242"
+  },
+  {
+    id: "2026121713-hotpack",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "G마켓",
+    cat: "living",
+    title: "군인 핫팩 160g 80개 대형",
+    price: "26,070원",
+    ship: "무료배송",
+    note: "개당 325원 · 국내생산 18시간 지속 · 대용량 한파용 · 뽐뿌 조회 198",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4888275271"
+  },
+  {
+    id: "2026121713-nivea",
+    slot: "12월 17일 (목) 오후 1시",
+    mall: "GS샵",
+    cat: "living",
+    title: "니베아 SOS 리페어 앤 케어 바디로션 400ml × 2개 + 250ml 추가증정",
+    price: "16,900원",
+    ship: "무료배송",
+    note: "총 1,050ml · 끈적임 없고 건성 남성에게도 괜찮다는 평 · 뽐뿌 조회 745",
+    url: "https://www.gsshop.com/deal/deal.gs?dealNo=1143075364"
+  },
   // 2026-12-17 10:00
   {
     id: "2026121710-tangerine",
