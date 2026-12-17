@@ -434,7 +434,7 @@
         <div class="brand-badge">🛒</div>
         <div>
           <h1>오늘의 핫딜 보드</h1>
-          <p class="hero-sub">최근 업데이트: 2026-12-17 13:00 · 뽐뿌·펨코 선별</p>
+          <p class="hero-sub">최근 업데이트: 2026-12-17 16:00 · 뽐뿌·펨코 선별</p>
         </div>
       </div>
     </div>
@@ -490,6 +490,260 @@
 
 <script>
 const DEALS = [
+  // 2026-12-17 16:00
+  {
+    id: "2026121716-crab",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "G마켓",
+    cat: "meat",
+    title: "국내산 숫꽃게 2kg",
+    price: "26,900원",
+    ship: "무료배송",
+    note: "kg당 13,450원 · 겨울 숫꽃게, 무침용으로 좋다는 구매도움 댓글('요새 숫꽃게가 잘 없더라구요') · 뽐뿌 조회 1,312",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4835518539"
+  },
+  {
+    id: "2026121716-jogi",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "옥션",
+    cat: "meat",
+    title: "제주 머리 손질 조기 1kg (18~22마리)",
+    price: "17,090원",
+    ship: "무료배송",
+    note: "마리당 약 800~950원 · 머리 제거·손질 완료라 별도 손질 없이 조리 가능, 반찬용으로 쟁여두기 좋다는 반응 · 뽐뿌 조회 1,027",
+    url: "https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=F739097975"
+  },
+  {
+    id: "2026121716-gwamegi",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "G마켓",
+    cat: "meat",
+    title: "구룡포 황제 햇과메기 10마리 + 해초·야채 풀세트",
+    price: "19,900원",
+    ship: "무료배송",
+    note: "쿠폰 적용가 · 해초·야채까지 포함된 세트라 따로 준비할 것 없음 · 2개 구매 시 쥐포 추가 증정 · 뽐뿌 조회 853",
+    url: "https://item.gmarket.co.kr/Item?goodscode=1523542746"
+  },
+  {
+    id: "2026121716-songi",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "네이버",
+    cat: "fruit",
+    title: "국내산 참송이버섯 1kg 가정용",
+    price: "25,000원",
+    ship: "무료배송",
+    note: "네이버 쿠폰 받으면 최대 22,500원 · 구워 먹거나 국물요리에 넣으니 맛있다는 구매도움 댓글 · 씻지 말고 키친타월에 싸서 냉장보관 · 뽐뿌 조회 1,326",
+    url: "https://smartstore.naver.com/chamsongirang/products/13925770732"
+  },
+  {
+    id: "2026121716-goguma",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "지마켓",
+    cat: "fruit",
+    title: "해남 꿀고구마 3kg 특상 베니하루카",
+    price: "9,000원",
+    ship: "무료배송",
+    note: "쿠폰 적용가·카드적립 가능 · kg당 3,000원 · 15:45 신규 등록 · 뽐뿌 조회 306",
+    url: "https://item.gmarket.co.kr/Item?goodscode=3010182161"
+  },
+  {
+    id: "2026121716-egg",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "G마켓",
+    cat: "fruit",
+    title: "습식가공 구운란 60구",
+    price: "15,890원",
+    ship: "무료배송",
+    note: "쿠폰 적용 시 개당 265원 · 아침 식사 대용·간식으로 괜찮다는 구매도움 댓글 · 뽐뿌 조회 668",
+    url: "https://item.gmarket.co.kr/item?goodscode=4484934192"
+  },
+  {
+    id: "2026121716-kkotsg",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "쿠팡",
+    cat: "fruit",
+    title: "꽃게랑 오리지널맛 70g × 6개",
+    price: "5,640원",
+    ship: "무료배송",
+    note: "개당 940원 · 펨코 추천 6·댓글 3",
+    url: "https://link.coupang.com/a/jx1uCo21C0"
+  },
+  {
+    id: "2026121716-couque",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "지마켓",
+    cat: "fruit",
+    title: "크라운 쿠크다스 쵸코케이크 202g × 3개 + 아코티언 멀티백 증정",
+    price: "10,200원",
+    ship: "무료배송",
+    note: "개당 3,400원꼴 · 멀티백 증정 · 뽐뿌 조회 1,861·댓글 5",
+    url: "https://link.gmarket.co.kr/4ChM2rxZx"
+  },
+  {
+    id: "2026121716-ppuring",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "옥션",
+    cat: "fruit",
+    title: "BHC 뿌링팝콘 12봉",
+    price: "10,960원",
+    ship: "무료배송",
+    note: "봉당 약 900원 · 뿌링 시즈닝 단짠이라 맥주안주·간식으로 좋다는 반응 · 뽐뿌 조회 3,010으로 이번 회차 최다 관심",
+    url: "https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=F617219251&frm3=V2"
+  },
+  {
+    id: "2026121716-peanutbutter",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "그립",
+    cat: "fruit",
+    title: "더빈즈 빈크런치 프로틴 땅콩버터 200g × 2병",
+    price: "24,850원",
+    ship: "무료배송",
+    note: "그립 라이브 쿠폰가 · 오리지널·카카오 섞어 담아도 동일가 · 쇼핑백 포함 구성 · 뽐뿌 조회 1,105",
+    url: "https://link.grip.show/live/o5wkm17nyqg6vlpe"
+  },
+  {
+    id: "2026121716-icecream",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "롯데온",
+    cat: "fruit",
+    title: "빙그레 인기 아이스크림 바 20+20개 골라담기",
+    price: "19,500원",
+    ship: "무료배송",
+    note: "메로나·요맘때·비비빅·엔초 등 골라담기 · 쿠폰 받고 네이버페이 결제 시 19,500원 · 10+10+20도 가능 · 16:01 신규 등록",
+    url: "https://on.lotteon.com/cpbt4mw"
+  },
+  {
+    id: "2026121716-fishcake",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "11번가",
+    cat: "meal",
+    title: "생선숙편 야채봉 꼬치어묵 10개입 1+1",
+    price: "9,960원",
+    ship: "무료배송",
+    note: "개당 약 500원 · 겨울철 어묵탕용으로 쟁여두기 좋다는 구매도움 댓글 · 잡채봉도 동일 할인 · 뽐뿌 조회 893",
+    url: "https://www.11st.co.kr/products/3633106880"
+  },
+  {
+    id: "2026121716-patjuk",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "카카오선물하기",
+    cat: "meal",
+    title: "본죽 단팥죽 교환권",
+    price: "8,400원",
+    ship: "무료배송",
+    note: "정가 10,500원에서 20% 할인 · 1인 3개까지 구매 가능, 금액권으로도 사용 가능 · 동지(12/22) 대비 · 펨코 추천 13·댓글 12, 뽐뿌 조회 223",
+    url: "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&page=1&divpage=119&no=757203"
+  },
+  {
+    id: "2026121716-harim",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "지마켓",
+    cat: "meal",
+    title: "하림 팝콘치킨 180g × 10봉",
+    price: "14,560원",
+    ship: "무료배송",
+    note: "봉당 1,456원 · 치킨마요·콜팝 해먹기 좋고 에어프라이어 가능 · 펨코 추천 2·댓글 3",
+    url: "https://item.gmarket.co.kr/Item?goodscode=1704360646"
+  },
+  {
+    id: "2026121716-gome",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "지마켓",
+    cat: "meal",
+    title: "CJ 고메 함박스테이크 540g + 치즈함박스테이크 465g (냉동)",
+    price: "15,200원",
+    ship: "무료배송",
+    note: "밥반찬으로 괜찮다는 평 · 펨코 추천 2·댓글 8",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4820983295"
+  },
+  {
+    id: "2026121716-maeilsoy",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "G마켓",
+    cat: "meal",
+    title: "매일두유 저당 혼합 4종 190ml × 24팩 (플레인·서리태·검은콩·렌틸콩)",
+    price: "15,760원",
+    ship: "무료배송",
+    note: "삼성·농협·롯데카드 결제 시 카드가, 카드 없으면 16,580원 · 종이팩 두유 190ml · 팩당 약 690원 · 검은콩·렌틸콩 맛이 좋다는 후기",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4742859064"
+  },
+  {
+    id: "2026121716-tissue",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "GS샵",
+    cat: "living",
+    title: "리얼프라이스 화장지 27m × 30롤 × 2팩 (총 60롤)",
+    price: "15,900원",
+    ship: "무료배송",
+    note: "롤당 약 265원 · 무형광·무향 3겹 엠보싱 · 할인쿠폰 받아 적용 · '프리미엄보다 얇지만 가성비로 추천' 반응(펨코 추천 5·댓글 2) · 뽐뿌 조회 724",
+    url: "https://www.gsshop.com/prd/prd.gs?prdid=1134614039"
+  },
+  {
+    id: "2026121716-fabric",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "11번가",
+    cat: "living",
+    title: "프레쉬 고농축 실내건조 스위트핑크로즈 섬유유연제 2.5L 2+2 (총 10L)",
+    price: "8,400원",
+    ship: "무료배송",
+    note: "L당 약 840원(개당 2,100원) · 드럼·일반 세탁기 모두 사용 가능 · 펨코 추천 1·댓글 9",
+    url: "https://www.11st.co.kr/products/9610418280"
+  },
+  {
+    id: "2026121716-toothbrush",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "네이버",
+    cat: "living",
+    title: "크리오 아이스콤팩트R 라운드 미세모 칫솔 6개입 × 3세트 (총 18개)",
+    price: "8,010원",
+    ship: "무료배송",
+    note: "개당 445원 · 낱개 포장이라 보관 편함 · 네이버페이 500원 적립 시 체감 7,510원 · 펨코 추천 7·댓글 1",
+    url: "https://brand.naver.com/clio/products/8776640087"
+  },
+  {
+    id: "2026121716-schick",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "쿠팡",
+    cat: "living",
+    title: "쉬크 하이드로5 오리지널 면도기 핸들 + 날 13p + 커버",
+    price: "19,900원",
+    ship: "와우회원 무료배송",
+    note: "와우할인 적용가 · '쉬크가 가성비로 쓰기 좋다'는 반응, 윤활밴드가 닳으면 교체하라는 팁 · 펨코 추천 4·댓글 8",
+    url: "https://link.coupang.com/a/jx82iBNLoq"
+  },
+  {
+    id: "2026121716-mask",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "11번가",
+    cat: "living",
+    title: "브이스타 KF94 마스크 퓨어화이트 대형 100매",
+    price: "14,510원",
+    ship: "무료배송",
+    note: "매당 약 145원 · 컬러·대/중/소형 선택, 새부리형 개별포장 · 뽐뿌 조회 547",
+    url: "https://m.11st.co.kr/products/ma/4997333345"
+  },
+  {
+    id: "2026121716-tongue",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "네이버",
+    cat: "living",
+    title: "덴티메이트 스테인리스 혀클리너 2개 + 휴대용 케이스 + 여행용 세트",
+    price: "9,810원",
+    ship: "무료배송",
+    note: "304 스테인리스로 열탕소독·반영구 사용 · 네이버페이 500원 적립 시 9,310원 · 뽐뿌 조회 1,086",
+    url: "https://brand.naver.com/clio/products/6149672810"
+  },
+  {
+    id: "2026121716-toothpaste",
+    slot: "12월 17일 (목) 오후 4시",
+    mall: "G마켓",
+    cat: "living",
+    title: "브리스틱 어린이 고불소 치약 1450ppm 50g (사과향)",
+    price: "2,000원",
+    ship: "무료배송",
+    note: "선착순 1,000개 한정·1인 1개 구매 가능 · 배송비 포함 2천원 · 뽐뿌 조회 875",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4926660015"
+  },
   // 2026-12-17 13:00
   {
     id: "2026121713-hanwoo",
