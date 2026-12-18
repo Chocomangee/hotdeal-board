@@ -434,7 +434,7 @@
         <div class="brand-badge">🛒</div>
         <div>
           <h1>오늘의 핫딜 보드</h1>
-          <p class="hero-sub">최근 업데이트: 2026-12-18 13:00 · 뽐뿌·펨코 선별</p>
+          <p class="hero-sub">최근 업데이트: 2026-12-18 16:00 · 뽐뿌·펨코 선별</p>
         </div>
       </div>
     </div>
@@ -490,6 +490,184 @@
 
 <script>
 const DEALS = [
+  // 2026-12-18 16:00
+  {
+    id: "2026121816-daepae-pork",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "G마켓",
+    cat: "meat",
+    title: "국내산 한돈 냉동 대패삼겹살 1kg + 1kg (총 2kg)",
+    price: "24,740원",
+    ship: "무료배송",
+    note: "쿠폰 적용 후 카드 결제할인까지 받은 가격 · 100g당 약 1,237원 · 오늘 13:00에 알려드린 국내산 한돈 대패 1kg(14,030원)보다 저렴 · 볶음밥·제육·찌개용으로 쟁여두기 좋다는 평 · 뽐뿌 조회 1,351",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4910620916"
+  },
+  {
+    id: "2026121816-hanwoo-deungsim",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "G마켓",
+    cat: "meat",
+    title: "1등급 한우등심 1kg (500g × 2팩)",
+    price: "52,620원",
+    ship: "무료배송",
+    note: "100g당 5,200원대 · 등심 치고 저렴한 편이고 리뷰도 괜찮다는 구매도움 댓글 · 뽐뿌 조회 1,116",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4599351239"
+  },
+  {
+    id: "2026121816-galbi",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "11번가",
+    cat: "meat",
+    title: "1++등급 냉장 갈비살 400g",
+    price: "46,900원",
+    ship: "무료배송",
+    note: "400g 옵션 선택 후 11번가 플러스 멤버십 3,000원 쿠폰 쓰면 체감 43,900원(100g당 약 10,975원) · 냉장 구이용이라 바로 구워 먹기 좋다는 구매도움 댓글 · 뽐뿌 조회 470",
+    url: "https://www.11st.co.kr/products/9541716010"
+  },
+  {
+    id: "2026121816-pocachip",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "쿠팡",
+    cat: "fruit",
+    title: "오리온 포카칩 어니언맛 66g × 4개",
+    price: "3,560원",
+    ship: "무료배송",
+    note: "봉당 890원 · 최근 유사 딜 중 가장 저렴 · '파랭이만 먹는데 이 가격은 못 참겠다' 반응 · 펨코 추천 17·댓글 17",
+    url: "https://link.coupang.com/a/jzK5jBWXh6"
+  },
+  {
+    id: "2026121816-yogurt",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "쿠팡",
+    cat: "fruit",
+    title: "풀무원 하루 요거트 설탕 무첨가 플레인 16개입 × 4개 (총 64개)",
+    price: "16,960원",
+    ship: "무료배송",
+    note: "개당 265원 · 설탕 무첨가라 깔끔한 플레인 · 펨코 추천 3·댓글 6",
+    url: "https://link.coupang.com/a/jzJAVhVkpE"
+  },
+  {
+    id: "2026121816-bnj",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "KREAM",
+    cat: "fruit",
+    title: "벤앤제리스 4통 + 삽스푼",
+    price: "26,600원",
+    ship: "무료배송",
+    note: "패밀리세일 · 입장코드 food2026 입력해야 적용 · '최근 본 벤앤제리스 딜 중 제일 낫다' 반응, 삽스푼 도색이 잘 벗겨지는 건 단점 · 펨코 추천 11·댓글 28",
+    url: "https://kream.co.kr/content/21676"
+  },
+  {
+    id: "2026121816-nuts",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "롯데온",
+    cat: "fruit",
+    title: "하루견과 블렌드 요거트 30봉 + 30봉 (총 60봉)",
+    price: "29,670원",
+    ship: "무료배송",
+    note: "봉당 약 494원 · 60봉부터 100봉 세트까지 고를 수 있고 100봉은 5번 프라임·8번 프리미엄이 가성비 좋다는 안내 · 뽐뿌 조회 753",
+    url: "https://www.lotteon.com/p/product/LO2808713230"
+  },
+  {
+    id: "2026121816-marshmallow",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "G마켓",
+    cat: "fruit",
+    title: "로투스 록키마운틴 마시멜로우 레귤러 화이트 150g × 5개",
+    price: "12,500원",
+    ship: "무료배송",
+    note: "봉당 2,500원 · 캠핑 가서 구워 먹기 좋고 레귤러 사이즈 · 뽐뿌 조회 922",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4778133963"
+  },
+  {
+    id: "2026121816-yukjeon",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "네이버쇼핑라이브",
+    cat: "meal",
+    title: "국내산 소고기 육전 300g",
+    price: "9,590원",
+    ship: "무료배송",
+    note: "라이브 특가 · 알림쿠폰 있으면 1,000원 추가할인(8,590원) · 데워 먹는 소고기 육전, 같은 라이브에서 흑마늘 한우불고기 200g 10,010원 · 뽐뿌 조회 1,347",
+    url: "https://view.shoppinglive.naver.com/lives/2134400"
+  },
+  {
+    id: "2026121816-himune",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "올리브영",
+    cat: "meal",
+    title: "하이뮨 프로틴 밸런스 액티브 8종 250ml 18입 × 4개 (총 72팩)",
+    price: "63,880원",
+    ship: "무료배송",
+    note: "팩당 887원 · 종이 멸균팩 단백질 음료(한 팩 단백질 20g) · 쿠폰 받고 카카오페이 결제하면 3,000원 추가할인 · '이런 가격 첨본다·887원은 진짜 싸다' 반응, 펨코 인기 추천 42 · 우유단백 성분이라 유당불내증 있으면 확인 필요 · 12:52 게시 후 뒤늦게 인기",
+    url: "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=B000001010165"
+  },
+  {
+    id: "2026121816-oliveoil-basso",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "네이버",
+    cat: "meal",
+    title: "바쏘 올리브유 엑스트라버진 500ml × 2병",
+    price: "13,900원",
+    ship: "네이버멤버십 무료배송",
+    note: "병당 6,950원 · 12/16에 알려드린 온돌리바(병당 9,967원)보다 병당 3,000원 저렴 · 12/11에도 같은 가격이었던 딜 · 펨코 댓글 10",
+    url: "https://smartstore.naver.com/aprk/products/13866260815"
+  },
+  {
+    id: "2026121816-oliveoil-gmarket",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "G마켓",
+    cat: "meal",
+    title: "스페인 직수입 냉압착 엑스트라버진 올리브오일 1000ml × 2병",
+    price: "24,910원",
+    ship: "무료배송",
+    note: "L당 12,455원 · 엊그제 딜보다 몇백원 싸졌다는 안내 · 대용량 2병 구성 · 펨코 댓글 3",
+    url: "https://link.gmarket.co.kr/2sEbhXyju"
+  },
+  {
+    id: "2026121816-mega",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "G마켓",
+    cat: "meal",
+    title: "메가MGC커피 컵어묵탕·호떡모찌·아아 등 20% 할인",
+    price: "1,360원~",
+    ship: "무료배송",
+    note: "컵어묵탕 2,640원, 호떡모찌 베이글 2,000원, 아이스아메리카노 1,600원, 따뜻한 아메리카노 1,360원 · 최대 10개 구매 가능 · '오 가성비 굿' 반응, 펨코 추천 6·댓글 21, 뽐뿌 조회 2,186",
+    url: "https://item.gmarket.co.kr/detailview/Item.asp?goodscode=4926921200"
+  },
+  {
+    id: "2026121816-tlj",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "G마켓",
+    cat: "meal",
+    title: "뚜레쥬르 제품교환권 2만원권 (일시교환권)",
+    price: "16,000원",
+    ship: "무료배송",
+    note: "20% 할인 · 전액사용형이라 2만원어치 빵을 교환하기 좋고 차액은 다른 할인과 함께 결제 가능하다는 구매도움 댓글 · 뽐뿌 조회 881",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4936506301"
+  },
+  {
+    id: "2026121816-lactofit",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "컬리",
+    cat: "living",
+    title: "종근당건강 락토핏 솔루션 프라임 100억 유산균·아연 60일분 + 쇼핑백",
+    price: "22,900원",
+    ship: "4만원 이상 무료배송",
+    note: "100억 보장 유산균에 아연까지 · 장 예민한 사람이 먹기 좋고 할인 중이라 저렴하다는 안내 · 펨코 추천 6·댓글 14, 뽐뿌 조회 685",
+    url: "https://www.kurly.com/collections/5df1txwo"
+  },
+  {
+    id: "2026121816-samdasoo",
+    slot: "12월 18일 (금) 오후 4시",
+    mall: "제주삼다수",
+    cat: "living",
+    title: "삼다수 생수 2L × 24개",
+    price: "18,874원",
+    ship: "무료배송",
+    note: "병당 786원 · 페이코 앱에서 9% 쿠폰과 20% 쿠폰을 받아 페이코로 결제해야 하는 조건 · 펨코 추천 10·댓글 11",
+    url: "https://www.jejusamdasoo.com/event/eventDetail/259"
+  },
+
   // 2026-12-18 13:00
   {
     id: "2026121813-rice",
