@@ -434,7 +434,7 @@
         <div class="brand-badge">🛒</div>
         <div>
           <h1>오늘의 핫딜 보드</h1>
-          <p class="hero-sub">최근 업데이트: 2026-12-18 16:00 · 뽐뿌·펨코 선별</p>
+          <p class="hero-sub">최근 업데이트: 2026-12-18 19:00 · 뽐뿌·펨코 선별</p>
         </div>
       </div>
     </div>
@@ -490,6 +490,250 @@
 
 <script>
 const DEALS = [
+  // 2026-12-18 19:00
+  {
+    id: "2026121819-chicken-wing-drum",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "네이버",
+    cat: "meat",
+    title: "금보식품 국내산 냉장 정육 윙+봉 1kg + 1kg",
+    price: "12,500원",
+    ship: "무료배송",
+    note: "kg당 6,250원 · 국내산 냉장 닭 윙 1kg + 봉 1kg 구성 · 펨코 추천 6·댓글 10",
+    url: "https://m.smartstore.naver.com/kumbofood/products/13878146901"
+  },
+  {
+    id: "2026121819-hanwoo-modum",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "G마켓",
+    cat: "meat",
+    title: "1++등급 냉장 한우 구이모듬 600g",
+    price: "27,810원",
+    ship: "무료배송",
+    note: "보섭살·설깃살·우둔살 각 200g · 10% 쿠폰 쓰면 100g당 4,635원 · 뽐뿌 조회 688·구매도움 댓글",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4878743912"
+  },
+  {
+    id: "2026121819-giant-leg",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "지마켓",
+    cat: "meat",
+    title: "자이언트 통닭다리치킨 1.3kg 내외 × 2팩",
+    price: "17,890원",
+    ship: "무료배송",
+    note: "닭다리 1개가 1.3kg, 2팩 총 2.6kg 내외 · 쿠폰 받고 삼성·농협·롯데카드 5% 할인까지 적용한 가격 · 에어프라이어·전자오븐 조리 · 펨코 추천 3·댓글 21",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4685851378"
+  },
+  {
+    id: "2026121819-duck-bulgogi",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "롯데온",
+    cat: "meat",
+    title: "신세계푸드 올반 오리 고추장불고기 2kg (임박특가)",
+    price: "16,480원",
+    ship: "무료배송",
+    note: "100g당 824원 · 유통기한 2027-02-18 · 부추·양파 넣고 볶아 밥반찬으로 먹기 좋다는 안내 · 뽐뿌 조회 727",
+    url: "https://www.lotteon.com/m/product/LO2836893081"
+  },
+  {
+    id: "2026121819-pork-ribjjim",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "지마켓",
+    cat: "meat",
+    title: "동인동 돼지갈비찜 1kg + 1kg",
+    price: "15,940원",
+    ship: "무료배송",
+    note: "매운찜갈비·간장찜갈비 두 가지 맛 · 라면사리 증정 · 뽐뿌 조회 1,366·구매도움 댓글",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4569937322"
+  },
+  {
+    id: "2026121819-chickenbreast",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "톡딜",
+    cat: "meat",
+    title: "촉촉 부드러운 통살 스팀 닭가슴살 6가지맛 24팩",
+    price: "27,807원",
+    ship: "무료배송",
+    note: "쿠폰+카카오페이 할인가 · 팩당 1,158원 · 스팀조리라 덜 퍽퍽하고 6가지 맛이 섞여 옴 · 12/17 19:00 스팀 닭가슴살 24팩(28,400원)보다 저렴 · 펨코 추천 5·댓글 7",
+    url: "https://store.kakao.com/dgparty/products/346289090"
+  },
+  {
+    id: "2026121819-tangerine",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "G마켓",
+    cat: "fruit",
+    title: "제주 타이벡 조생 감귤 10kg 대과(L~2L)",
+    price: "8,180원",
+    ship: "무료배송",
+    note: "쿠폰가 · 박스 포함 10kg · kg당 818원 · 12/21 출발 예정이고 상품평 0개라 후기 확인 필요 · 뽐뿌 조회 427·'타이벡이라 더 맛있겠네요' 구매도움 댓글",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4936310569"
+  },
+  {
+    id: "2026121819-rice",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "지마켓",
+    cat: "fruit",
+    title: "26년산 특등급 친들미 20kg",
+    price: "57,430원",
+    ship: "무료배송",
+    note: "단일품종 특등급 · 쿠폰 적용가 · kg당 약 2,872원 · 오늘 13:00 두타온 새청무 10kg(kg당 2,693원)보다 kg당 179원 비쌈 · 펨코 댓글 4",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4579085770"
+  },
+  {
+    id: "2026121819-snack",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "카카오톡딜",
+    cat: "fruit",
+    title: "농심 스낵세트 14개 (새우깡·양파링·꿀꽈배기·바나나킥·포스틱·자갈치·오징어집 각 2개)",
+    price: "15,150원",
+    ship: "무료배송",
+    note: "쿠폰 받고 카카오페이 결제가 · 봉당 약 1,082원 · '근본 과자 조합'이라는 반응 · 펨코 추천 5·댓글 14",
+    url: "https://store.kakao.com/nongshim/products/580705937?ref=SHARE"
+  },
+  {
+    id: "2026121819-yanggaeng",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "지마켓",
+    cat: "fruit",
+    title: "크라운 연양갱 8번들(밤+팥) 4팩 총 32개 + 키링 증정",
+    price: "11,290원",
+    ship: "무료배송",
+    note: "개당 약 353원 · 키캡 키링 증정 · 뽐뿌 조회 562·구매도움 댓글",
+    url: "https://item.gmarket.co.kr/Item?goodscode=2512693532"
+  },
+  {
+    id: "2026121819-lot100",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "지마켓",
+    cat: "fruit",
+    title: "LOT100젤리 망고 1kg / 과일믹스 1kg",
+    price: "12,900원",
+    ship: "무료배송",
+    note: "망고·과일믹스 중 선택 · 1kg 대용량이라 양 많고 '입 심심할 때 먹기 좋다'는 구매도움 댓글 · 뽐뿌 조회 669",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4892186582"
+  },
+  {
+    id: "2026121819-coke",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "옥션",
+    cat: "fruit",
+    title: "코카콜라제로 + 환타제로파인 190ml 60캔 (각 30캔)",
+    price: "22,790원",
+    ship: "무료배송",
+    note: "결제할인 적용가 · 캔당 약 380원 · 둘 다 제로 음료 · 펨코 추천 2·댓글 3, 뽐뿌 조회 503",
+    url: "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F522630022"
+  },
+  {
+    id: "2026121819-mandu",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "롯데온",
+    cat: "meal",
+    title: "대용량 만두 1.3kg 1+1 총 2.6kg",
+    price: "11,890원",
+    ship: "무료배송",
+    note: "국산 돼지고기 손만두 · 고기·김치·군만두 골라담기 · kg당 약 4,573원 · 19:02 신규, '냉면 만두 GOAT' 댓글",
+    url: "https://www.lotteon.com/p/product/LO2561971993"
+  },
+  {
+    id: "2026121819-ashley-pizza",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "지마켓",
+    cat: "meal",
+    title: "애슐리 NEW 화덕피자 2종 2+1 총 3판",
+    price: "21,680원",
+    ship: "무료배송",
+    note: "판당 약 7,227원 · 여러 종류 중 선택 · 에어프라이어로 조리 · 뽐뿌 조회 679·구매도움 댓글",
+    url: "https://item.gmarket.co.kr/Item?goodscode=4467784351"
+  },
+  {
+    id: "2026121819-yuksa",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "카카오톡딜",
+    cat: "meal",
+    title: "농심 육사김사 세트 24개 (육개장사발면 18 + 김치사발면 6)",
+    price: "16,731원",
+    ship: "무료배송",
+    note: "쿠폰 받고 카카오페이 결제가 · 육12+김12 옵션도 가능 · 개당 약 697원 · 펨코 추천 4, 뽐뿌 조회 1,071",
+    url: "https://store.kakao.com/nongshim/products/541111149?ref=SHARE"
+  },
+  {
+    id: "2026121819-galbitang",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "카카오",
+    cat: "meal",
+    title: "해운대암소갈비집 뼈없는 갈비탕 800g × 4팩 (총 3.2kg)",
+    price: "33,294원",
+    ship: "무료배송",
+    note: "부산 60년 맛집의 순살 갈비탕 · 팩당 8,324원 · 쿠폰+카카오페이 7% 할인가 · 끓이기만 하면 돼 간편 · 뽐뿌 조회 471",
+    url: "https://store.kakao.com/rawgaon/products/701865256"
+  },
+  {
+    id: "2026121819-sundaeguk",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "네이버",
+    cat: "meal",
+    title: "남순남 순대국 일반(찰순대포함) 10인분",
+    price: "29,900원",
+    ship: "무료배송",
+    note: "1인분 2,990원 · 건더기 많고 국물 깔끔하다는 구매도움 댓글 · 뽐뿌 조회 495",
+    url: "https://m.smartstore.naver.com/oilymansion/products/12925938362"
+  },
+  {
+    id: "2026121819-baekkimchi",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "카카오",
+    cat: "meal",
+    title: "먹보야 국산 백김치 4kg",
+    price: "14,900원",
+    ship: "무료배송",
+    note: "국산 재료로 만든 백김치 · 고기나 매운 음식 먹을 때 잘 먹는다는 반응 · 펨코 17:06, 뽐뿌 조회 546",
+    url: "https://store.kakao.com/mugboya/products/135688835"
+  },
+  {
+    id: "2026121819-listerine",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "롯데온",
+    cat: "living",
+    title: "리스테린 쿨민트 750ml × 4개 + 100ml × 2개 + 펌프 증정",
+    price: "15,810원",
+    ship: "무료배송",
+    note: "15% 쿠폰+10% 중복+7% 카드 결제가 · 100ml 2개와 펌프 증정 · 펨코 추천 3·댓글 4 (뽐뿌 글은 18,930원으로 더 비쌈)",
+    url: "https://on.lotteon.com/zkjhnea"
+  },
+  {
+    id: "2026121819-detergent",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "지마켓",
+    cat: "living",
+    title: "대용량 액체세제 액츠 수퍼클린 찌든때 5.7L",
+    price: "9,160원",
+    ship: "무료배송",
+    note: "카드 할인가 · 일반·드럼 겸용 · 펨코 추천 2",
+    url: "https://link.gmarket.co.kr/7nMtD7e1u"
+  },
+  {
+    id: "2026121819-catfood",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "지마켓",
+    cat: "living",
+    title: "밥이보약 고양이사료 걱정없는헤어볼 3.4kg",
+    price: "28,560원",
+    ship: "무료배송",
+    note: "삼성·현대·BC·KB·롯데·NH카드 15% 추가할인 결제가 · 사료 100g 추가 증정 · 시크릿 쿠폰 있으면 26,130원 · 펨코 추천 1·댓글 12",
+    url: "https://item.gmarket.co.kr/Item?goodsCode=3598738550"
+  },
+  {
+    id: "2026121819-cattreat",
+    slot: "12월 18일 (금) 오후 7시",
+    mall: "네이버",
+    cat: "living",
+    title: "마이티펫 고양이용 대용량 순살 닭가슴살 22g × 100개입",
+    price: "13,900원",
+    ship: "네이버멤버십 무료배송",
+    note: "개별포장 100개, 개당 139원 · 전자레인지에 10초 데워 주면 됨 · 강아지·고양이 겸용 · 뽐뿌 조회 350·구매도움 댓글",
+    url: "https://brand.naver.com/mightypet/products/12683098647"
+  },
+
   // 2026-12-18 16:00
   {
     id: "2026121816-daepae-pork",
