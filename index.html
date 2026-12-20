@@ -463,6 +463,8 @@
       <button id="pinOnlyBtn" class="toggle-btn" type="button">⭐ 찜만</button>
     </div>
 
+    <div class="chips" id="dayChips" style="margin-bottom:8px;"></div>
+
     <div class="chips" id="catChips">
       <button class="chip active" data-cat="all">전체</button>
       <button class="chip" data-cat="meat">🥩 고기·수산</button>
@@ -955,10 +957,39 @@ const CAT_LABELS = {
   living: "🧻 생필품·수건"
 };
 
+let currentDay = "";
 let currentCat = "all";
 let pinOnly = false;
 let hideDone = false;
 let query = "";
+
+function getDayKey(d) {
+  return String(d.id || "").slice(0, 8);
+}
+function getDayLabel(d) {
+  const m = String(d.slot || "").match(/^\d+월\s*\d+일\s*\([^)]+\)/);
+  if (m) return m[0];
+  const k = getDayKey(d);
+  return k.length === 8 ? `${Number(k.slice(4,6))}월 ${Number(k.slice(6,8))}일` : d.slot;
+}
+function initDayChips() {
+  const days = [];
+  const seen = new Set();
+  for (const d of DEALS) {
+    const k = getDayKey(d);
+    if (k && !seen.has(k)) {
+      seen.add(k);
+      days.push({ key: k, label: getDayLabel(d) });
+    }
+  }
+  currentDay = days.length ? days[0].key : "all";
+  const wrap = document.getElementById("dayChips");
+  const btns = days.map((day, idx) =>
+    `<button class="chip ${idx === 0 ? "active" : ""}" data-day="${day.key}">${day.label}</button>`
+  );
+  btns.push(`<button class="chip" data-day="all">전체 날짜</button>`);
+  wrap.innerHTML = btns.join("");
+}
 
 function isPinned(id) {
   return localStorage.getItem("hotdeal_pin_" + id) === "1";
@@ -995,6 +1026,7 @@ function render() {
   updateStats();
   const q = query.trim().toLowerCase();
   const filtered = DEALS.filter(d => {
+    if (currentDay !== "all" && getDayKey(d) !== currentDay) return false;
     if (currentCat !== "all" && d.cat !== currentCat) return false;
     if (pinOnly && !isPinned(d.id)) return false;
     if (hideDone && isDone(d.id)) return false;
@@ -1066,6 +1098,15 @@ function render() {
     </section>
   `).join("");
 }
+
+document.getElementById("dayChips").addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll("#dayChips .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  currentDay = btn.dataset.day;
+  render();
+});
 
 document.getElementById("catChips").addEventListener("click", (e) => {
   const btn = e.target.closest(".chip");
